@@ -2,15 +2,15 @@
 
 Contexto para continuar o projeto em outra sessão.
 
-**Organização:** cada versão fica numa subpasta (`v2.1/`, `v2.2/`…) com o seu `.scad`, STLs, previews e README. Para uma versão nova, crie uma pasta nova e não altere as anteriores. A versão atual é a **[v2.3](v2.3/)**: os detalhes de uso e montagem estão no [README dela](v2.3/README.md), e a fonte é [gaveteiro-mesa-v2.3.scad](v2.3/gaveteiro-mesa-v2.3.scad), em OpenSCAD 2021.01.
+**Organização:** cada versão fica numa subpasta (`v2.1/`, `v2.2/`…) com o seu `.scad`, STLs, previews e README. Para uma versão nova, crie uma pasta nova e não altere as anteriores. A versão atual é a **[v2.4](v2.4/)**: os detalhes de uso e montagem estão no [README dela](v2.4/README.md), e a fonte é [gaveteiro-mesa-v2.4.scad](v2.4/gaveteiro-mesa-v2.4.scad), em OpenSCAD 2021.01.
 
-## Situação atual (20/11/2026)
+## Situação atual (29/11/2026)
 
-- O **teste de encaixe v2.1 passou**: o braço desliza bem no trilho e a trava funciona.
-- A **v2.2** engrossou a alma do trilho de 2,5 para 4 mm, depois da análise de tensão.
-- A **v2.3** fechou a treliça nos topos dos trilhos e encurtou os trilhos (frente 140 mm, laterais 100 mm). A canaleta não mudou desde a v2.1, então o teste de encaixe continua valendo.
-- **Próximo passo (21/11/2026):** imprimir primeiro **uma lateral como piloto** (1 par de trilhos laterais e 1 gaveta lateral) e instalar na posição da lateral 2, a mais ao fundo. Ela fica escondida, e o que der errado vira melhoria antes de imprimir a gaveta da frente, que é a visível.
-- Todos os STLs da v2.3 estão prontos em `v2.3/`: frente e lateral. As duas laterais são iguais (2× o mesmo STL).
+- O **piloto da v2.3** (1 gaveta lateral e o par de trilhos dela) foi impresso e instalado. Ele mostrou dois problemas:
+  - **a gaveta escapava com peso:** o braço a 45° só se apoiava na placa, e o peso o empurrava para fora ao longo da rampa, abrindo as paredes;
+  - **só montava pelo caminho errado:** o ressalto não passava pelo dente pela ponta do trilho, então era preciso encaixar o braço por baixo, abrindo as paredes, que é o mesmo caminho por onde o peso desmontava.
+- A **v2.4** corrige os dois e aumenta o recorte para os dedos. Todos os STLs estão em `v2.4/` e passaram na checagem de impressão.
+- **Próximo passo:** imprimir o **teste de encaixe da v2.4** (lábio na canaleta) e depois refazer o piloto lateral, com o par de trilhos e a gaveta. As peças da v2.3 não servem com as da v2.4.
 - O MDF já chegou: 15 × 21 cm, 3 mm, medida exata.
 
 ## O espaço na mesa
@@ -60,13 +60,32 @@ Contexto para continuar o projeto em outra sessão.
    - Trilhos encurtados: frente de 210 para **140 mm**, laterais de 140 para **100 mm**. Com a gaveta aberta, o braço só usa ~62 mm (frente) ou ~44 mm (laterais) do trilho; com ela fechada, o dente segura a frente se o peso estiver no fundo.
    - Economia: ~33 g no par da frente e ~18 g em cada lateral (~70 g no conjunto). A impressão em pé também fica mais baixa e estável. São 2 parafusos por trilho, 12 no total.
 
-## Como funciona o mecanismo
+6. **v2.4: gancho e trava no trilho (29/11/2026).** Mudanças feitas depois do piloto da v2.3.
+   - **Gancho:**
+     - a ponta do braço sobe num lábio vertical (2 × 4 mm), que corre numa canaleta fechada do trilho (alma, ponte e cerca);
+     - a cerca recebe o empurrão para fora, que antes era segurado só pela rigidez das paredes;
+     - desenho a 45° e vertical: a gaveta e o trilho continuam imprimindo sem suporte.
+   - **Trava:**
+     - o dente e o ressalto saíram, e a gaveta entra livre pela ponta do trilho;
+     - uma aba no meio da parede de trás (30 mm, 10 mm abaixo do tampo, engrossada só para fora para o MDF ainda entrar) encontra uma **lâmina de mola** presa à barra de entrada da treliça, com um gancho na ponta;
+     - ao montar, a aba empurra o gancho pela rampa de 45° e passa com um clique; ao abrir 70%, bate na face reta do gancho;
+     - a força comprime a lâmina em direção à raiz e empurra o gancho ainda mais para dentro, então ele não solta;
+     - para tirar a gaveta, empurre a lâmina para a direita com o dedo.
+   - **Ideias descartadas:**
+     - deixar o ressalto mais suave: com o gancho, nada cede para o lado;
+     - dente com mola dentro da canaleta: o dedo não alcança;
+     - taramela parafusada no tampo: ~15 g, o impacto a girava para "aberta" (só o atrito a segurava) e exigia um furo extra no tampo;
+     - pino parafusado no tampo: exigia chave para tirar a gaveta e também um furo extra. O Gabriel prefere tudo embutido no trilho.
+   - **Puxador:** o recorte passou de 40 × 15 para **60 × 22 mm**.
+   - **Ainda não feito:** a FEA do perfil com gancho.
 
-- O topo das paredes laterais da gaveta dobra a 45° para dentro, formando um **braço**.
-- O braço desliza numa canaleta a 45° do trilho, apoiado na **placa de baixo**.
-- Os dois lados são espelhados, então a gaveta não cai nem escapa de lado. Ela só sai deslizando pela ponta.
-- Na entrada do trilho, uma placa de cima curta (o **dente**, de 30 mm) segura o braço quando a gaveta está aberta, para ela não tombar.
-- Um **ressalto** no braço trava no dente quando a gaveta abre 70%. Um puxão firme solta.
+## Como funciona o mecanismo (v2.4)
+
+- O topo das paredes laterais da gaveta dobra a 45° para dentro, formando um **braço**. A ponta do braço sobe num **lábio** vertical.
+- O braço desliza apoiado na **placa de baixo** do trilho, a 45°. O lábio corre numa **canaleta fechada**, formada pela alma, pela ponte e pela cerca. A cerca impede que o braço escorregue para fora com o peso.
+- Os dois lados são espelhados, então a gaveta só sai deslizando pela ponta.
+- O gancho também segura a gaveta aberta, para ela não tombar.
+- **Trava:** uma aba na parede de trás passa por uma lâmina de mola da treliça ao entrar, com um clique, e bate no gancho dela quando a gaveta abre 70%. Para tirar a gaveta, empurre a lâmina para o lado com o dedo.
 - A frente da gaveta encosta na ponta dos trilhos e serve de batente ao fechar.
 - O par de trilhos é **uma peça só**, ligada pela treliça. Isso garante a distância e o paralelismo na instalação.
 - Os trilhos são mais curtos que a gaveta (v2.3). Com a gaveta fechada, o fundo dela passa além do fim dos trilhos.
@@ -74,7 +93,17 @@ Contexto para continuar o projeto em outra sessão.
 
 ## Peças (STLs já exportados e conferidos como sólido único)
 
-**v2.3 (atual), em `v2.3/`:**
+**v2.4 (atual), em `v2.4/`:**
+
+| Arquivo | Qtd. | Tamanho (mm) | Peso | Orientação |
+|---|---|---|---|---|
+| `gaveteiro-mesa-v2.4-teste-encaixe.stl` | 1 | 85 × 50 × 50 | ~17 g | como está (2 peças) |
+| `gaveteiro-mesa-v2.4-trilhos-frente.stl` | 1 | 149 × 30 × **140 em pé** | ~73 g (est.) | em pé, barra de entrada na mesa, brim só externo de 5 mm |
+| `gaveteiro-mesa-v2.4-gaveta-frente.stl` | 1 | 154 × 217 × 109 | ~160 g (est.) | apoiada no fundo, frente virada para a frente da mesa da impressora |
+| `gaveteiro-mesa-v2.4-trilhos-lateral.stl` | 2 | 209 × 30 × **100 em pé** | ~55 g (est.) | igual aos trilhos da frente |
+| `gaveteiro-mesa-v2.4-gaveta-lateral.stl` | 2 | 214 × 157 × 109 | ~165 g (est.) | apoiada no fundo |
+
+**v2.3, em `v2.3/`** (substituída; incompatível com a v2.4):
 
 | Arquivo | Qtd. | Tamanho (mm) | Peso | Orientação |
 |---|---|---|---|---|
@@ -95,7 +124,7 @@ Contexto para continuar o projeto em outra sessão.
 | `gaveteiro-mesa-v2-trilhos-lateral.stl` | 2 | 209 × 30 × **140 em pé** | 61 g | substituído pela v2.3 |
 | `gaveteiro-mesa-v2-gaveta-lateral.stl` | 2 | 214 × 155 × 109 | 165 g | igual à v2.3 |
 
-Para gerar uma peça: `openscad -o x.stl -D 'part="front_drawer"' gaveteiro-mesa-v2.3.scad`.
+Para gerar uma peça: `openscad -o x.stl -D 'part="front_drawer"' gaveteiro-mesa-v2.4.scad`.
 
 Valores de `part`: `assembly`, `section`, `front_drawer`, `front_rails`, `side_drawer`, `side_rails`, `fit_test`.
 
@@ -110,8 +139,11 @@ A versão 2021.01 do OpenSCAD não tem o backend manifold. Para checar se a peç
   - `wall=1.6`;
   - `corner_r=2`.
 - **Perfil do trilho:** `top_clear=9`, `plate_t=2.4`, `arm_t=2.0`, `slide_clear=0.5`, `arm_reach=12`, `web_t=4` (v2.2; era 2,5).
+- **Gancho (v2.4):** `lip_t=2`, `lip_h=4`, `lip_top_clear=1`, `bridge_t=2.4`, `fence_t=2`, `fence_lead=0.8`.
 - **Comprimento dos trilhos (v2.3):** `front_rail_max=140`, `side_rail_max=100`. Um `assert` barra comprimentos menores que o fim do braço com a gaveta aberta mais 15 mm.
-- **Trava:** `max_open_ratio=0.7`, `tooth_len=30`, `bump_h=1.0`.
+- **Trava (v2.4):** `max_open_ratio=0.7`; aba `tab_w=30`, `tab_top_clear=10`, `tab_out=2.4`; lâmina `catch_t=2`, `catch_hook=4.5`, `catch_drop=16`, `catch_side_gap=1`. Assert de deformação da lâmina ≤ 1,5%.
+- **Puxador (v2.4):** `grip_width=60`, `grip_depth=22`.
+- **Trava da v2.3 (removida):** `tooth_len=30`, `bump_h=1.0`.
 - **Parafusos:** `screw_d=3.8`, para parafusos de madeira 3,5 × 16 mm de cabeça chata. São 12 no total, 2 por trilho (v2.3).
 
 ## Acabamento
@@ -129,9 +161,11 @@ A versão 2021.01 do OpenSCAD não tem o backend manifold. Para checar se a peç
 
 ## Pendências
 
-- Piloto: imprimir 1 lateral da v2.3 (trilhos e gaveta), instalar na posição da lateral 2 e testar o deslize, a trava, o MDF e o peso. Anotar o que melhorar para a frente.
+- Imprimir o teste de encaixe da v2.4 e conferir o lábio na canaleta. Ajustar `slide_clear` se precisar.
+- Refazer o piloto lateral com a v2.4 (trilhos e gaveta) e testar o peso, o clique da trava e a soltura com o dedo.
 - Depois: imprimir os trilhos e a gaveta da frente e a outra lateral.
-- Observar os cantos de trás no topo da gaveta (concentração de tensão apontada pela FEA).
+- Rodar a FEA do perfil com gancho (cerca + ponte) e da lâmina da trava.
+- Observar os cantos de trás no topo da gaveta (concentração de tensão apontada pela FEA da v2.2).
 - Apagar `modelos/gaveteiro-mesa/` (v1), se o Gabriel liberar. Depois, talvez renomear a pasta v2.
 - Confirmar o preset no Bambu Studio.
 
@@ -140,4 +174,5 @@ A versão 2021.01 do OpenSCAD não tem o backend manifold. Para checar se a peç
 - Custo de filamento é prioridade: nada de carcaça maciça.
 - O acabamento visual importa muito.
 - Mostrar o preview e esperar o OK antes de exportar STL ou README.
+- Prefere soluções embutidas nas peças, sem furos extras no tampo da mesa e sem peças avulsas.
 - Não sobrescrever um modelo existente sem perguntar. **Cada versão nova vai numa subpasta própria** dentro de `gaveteiro-mesa-v2/` (`v2.4/`…), com o `.scad` e os STLs nomeados com a versão (`gaveteiro-mesa-v2.4-*.stl`), e fica registrada no Histórico do README e aqui.

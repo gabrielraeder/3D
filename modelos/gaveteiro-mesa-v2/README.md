@@ -4,7 +4,8 @@ Três gavetas penduradas embaixo do tampo, cada uma correndo num par de trilhos 
 
 | Versão | Pasta | Situação |
 |---|---|---|
-| **v2.3** | [v2.3/](v2.3/) | **Atual.** Trilhos mais curtos (140 / 100 mm) e treliça fechada. Exportados: gaveta da frente e lateral, com seus trilhos. |
+| **v2.4** | [v2.4/](v2.4/) | **Atual.** Braço com gancho (a gaveta não escapa com peso), trava de mola embutida no par de trilhos e recorte dos dedos maior. Todos os STLs exportados, mais o teste de encaixe. |
+| v2.3 | [v2.3/](v2.3/) | Trilhos mais curtos (140 / 100 mm) e treliça fechada. O piloto lateral mostrou que a gaveta escapava com peso. Substituída pela v2.4. |
 | v2.2 | [v2.2/](v2.2/) | Alma do trilho de 4 mm, trilhos no comprimento cheio. Substituída pela v2.3. |
 | v2.1 | [v2.1/](v2.1/) | Teste de encaixe aprovado. Tem todos os STLs, incluindo as laterais, com a alma de 2,5 mm. |
 
