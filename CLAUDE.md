@@ -104,6 +104,7 @@ C:\writechoice\3D\
 ├── modelos\        ← modelos criados por você (um subfolder por modelo)
 ├── projetos\       ← .3mf do Bambu Studio (Gabriel salva aqui depois de fatiar)
 ├── produtos\       ← itens à venda: modelo + 3mf + fotos
+├── negocio\        ← plano de vendas: formalização, canais, preço, embalagem, catálogo
 └── testes\         ← calibrações e impressões de teste
 ```
 
