@@ -4,15 +4,17 @@ A low rail with a 2020 V-slot channel (same slot, lips and 45 deg V as the alumi
 profile) is screwed to the underside of the desk top, slot facing down. Trays hang from it
 by a slider: a T-shaped tongue on the tray whose head rides on the lips' 45 deg V. Trays
 slide in from the rail end; a quarter-turn twist clip locked in the channel at each end is
-the stop that keeps them from sliding out. Segments butt end to end, aligned by two pins
-of 1.75 mm filament in the side blocks, so the channel stays clear for the sliders.
+the stop that keeps them from sliding out. Segments butt end to end (no joiner, so the
+channel stays clear for the sliders); a slider piece held across the joint aligns them
+while they are screwed. The power strip hangs on its side in two open cradles hung on
+the desk frame beam (twist hook over it, no screws), outlets facing the trays. Material is kept to a minimum throughout.
 
 Coordinates: everything is modelled in print orientation. The rail lies on its desk face
 (z = 0) with the slot opening up (z = RAIL_H); in use it is flipped onto the desk. Depth d
 is measured from the slot face into the rail, so a feature at depth d sits at z = RAIL_H - d.
 
-Test kit first: two short rails (joint test), a slider test piece and three stop clips
-with different preload, to tune the fit on the printer.
+Test kit (approved on the A1): two short rails (joint test), a slider test piece and two
+stop clips.
 
 Check: cad model dfm "$ID" --process printing --technology fdm --material pla --build-volume 256x256x256
 """
@@ -30,19 +32,12 @@ V_DEPTH = LIP_T + (CHANNEL_W - SLOT_W) / 2  # depth where the 45 deg V meets the
 CHANNEL_DEPTH = 6.5     # face to channel floor
 
 # --- printed rail ---
-RAIL_W = 20.0           # outer width; side blocks are wide enough for the joint pins
+RAIL_W = 16.0           # outer width: 2.5 mm side blocks beside the 11 mm channel (material)
 RAIL_BASE = 3.0         # desk-side base under the channel (screws go through it)
 RAIL_H = CHANNEL_DEPTH + RAIL_BASE
-RAIL_L = 240.0          # production segment length (fits the A1 bed)
+RAIL_L = 200.0          # production segment length (4 per 800 mm rail)
 RAIL_TEST_L = 60.0      # test segment length
 BED_CHAMFER = 0.5       # elephant-foot chamfer on bed edges
-
-# --- joint pins (1.75 mm filament cut to length) ---
-PIN_D = 1.75            # filament diameter
-PIN_HOLE_D = 2.0        # hole diameter (teardrop: the hole is horizontal in print)
-PIN_HOLE_DEPTH = 10.0   # hole depth from each segment end
-PIN_Z = 3.5             # pin height above the desk face
-PIN_Y = (CHANNEL_W / 2 + RAIL_W / 2) / 2  # pin centred in each side block
 
 # --- screws (3.5 mm countersunk wood screw, e.g. 3.5 x 16) ---
 SCREW_D = 3.8           # clearance hole for a 3.5 mm screw
@@ -61,7 +56,7 @@ SLIDER_END_TAPER = 1.5  # 45 deg plan chamfer at the head ends (lead-in at joint
 
 # --- twist clip (quarter turn), used as the end stop ---
 CLIP_STEM_D = 5.6       # stem through the slot
-HEAD_HALF_L = 5.3       # head half length (across the channel when locked; channel half is 5.5)
+HEAD_HALF_L = 5.1       # head half length (across the channel when locked; channel half is 5.5)
 HEAD_HALF_W = CLIP_STEM_D / 2  # head half width (passes the slot when aligned)
 HEAD_BOTTOM_D = 6.0     # depth of the head's far end
 KNOB_L = 24.0           # knob length (parallel to the head: shows locked/unlocked)
@@ -69,7 +64,8 @@ KNOB_W = 11.0           # knob width
 KNOB_T = 4.0            # knob thickness
 MARK_D = 1.6            # variant marker hole diameter
 CLIP_CLAMP_T = 0.0      # thickness clamped between knob and rail (0: bare stop on the rail)
-PRELOADS = (0.0, 0.2, 0.4)  # test variants: head interference on the V (1, 2, 3 marker holes)
+CLIP_CLEARANCE = 0.2    # head cone to the lips' V, measured across (printed test: 0.2 turns and holds)
+# tests on the A1: interference 0 / 0.2 / 0.4 jammed half way; clearance 0.3 / 0.4 too loose
 
 # --- slider test piece (a short strip of tray top) ---
 PIECE_L = 40.0          # along the rail
@@ -79,19 +75,89 @@ PIECE_T = 3.0           # flange plate thickness
 # --- test assembly ---
 STOP_INSET = 6.0        # stop clip distance from the outer rail ends
 
+# --- desk layout (measured under the desk) ---
+RUN_L = 800.0           # rail run along the back edge (desk middle to the right end)
+BACK_RAIL_OFFSET = 30.0 # back edge of the top to the back rail centre
+RAIL_PITCH = 100.0      # back rail centre to front rail centre (= tray width at the walls; cables only)
+TRAY_BOTTOM_D = 45.0    # tray bottom below the desk top (frame beam reaches 40-50)
+
+# --- tray module (hangs from both rails by sliders on its wall tops) ---
+TRAY_L = 180.0          # module length: one tray + its two stop clips fit one pair of 200 mm segments
+STOP_GAP = 0.5          # tray end to the stop clip knob
+TRAY_WALL = 1.6         # front/back wall thickness (4 lines: material)
+TRAY_FLOOR = 2.0        # floor thickness (lattice; thinner sags under the bricks)
+CORBEL_W = 6.0          # wall top widened (45 deg) to carry the slider neck
+FLOOR_CHAMFER = 3.0     # 45 deg fillet-like chamfer, floor to wall (stiffness)
+SLIDER_SEG_L = 40.0     # slider segment at each end of each wall
+NOTCH_FLOOR_H = 10.0    # cable notch in each wall, open from the top down to this height
+DIAMOND_HALF = 12.0     # floor lattice: half diagonal of each diamond (velcro fits)
+LATTICE_RIB = 2.4       # floor lattice: rib width between diamonds
+FLOOR_BAND = 3.0        # solid floor kept at the module ends and next to the wall chamfers
+WALL_WINDOW_MARGIN = 2.0  # solid wall kept around the diamond window in each wall panel
+TRAY_H = TRAY_BOTTOM_D - RAIL_H - SLIDER_GAP  # floor bottom to wall top (slider base)
+TRAY_COLOR = "#3a3a3a"
+
+# --- power strip cradle (2 per strip, strip on its side, outlets toward the trays) ---
+STRIP_L = 240.0         # power strip length (Clamper Energia 8)
+STRIP_W = 80.0          # power strip width (vertical when on its side)
+STRIP_T = 45.0          # power strip thickness (horizontal, face to back), measured outside
+STRIP_CLEARANCE = 1.5   # per side, strip to cradle (v1 printed 41 inside for 42 drawn)
+CRADLE_BAR = 4.0        # frame bar thickness
+CRADLE_W = 10.0         # cradle width along the strip
+CRADLE_LIP = 8.0        # front lips over the outlet face edges (outlets start ~10 mm in)
+CRADLE_INSET = 15.0     # cradle distance from each strip end (keep clear of the beam brackets)
+PLUG_SPACE = 60.0       # minimum strip outlet face to tray front wall (plug + cable bend)
+
+# --- desk frame beam the cradles hang on (no screws in the desk) ---
+BEAM_W = 20.0           # beam width (horizontal, across the desk)
+BEAM_H = 40.0           # beam height (its bottom is 45 below the top, as measured)
+BEAM_GAP = 4.0          # gap between the desk top and the beam top (measured ~4)
+BEAM_Y = 350.0          # back edge of the top to the beam's near (tray side) face
+# twist hook (tested on the desk): a thin hook at one edge of the cradle slides in flat
+# through the gap over the beam, then the cradle is turned 90 deg down about the hook bar
+HOOK_T = 2.0            # hook bar height in the gap
+HOOK_W = 3.0            # hook width (stands in the gap while sliding in flat; up to ~4 passes)
+HOOK_LIP = 15.0         # arm down behind the beam's far face
+HOOK_LIP_W = 5.0        # arm thickness (along the bar: not limited by the gap)
+HOOK_CLEARANCE = 0.5    # beam's far face to the arm
+BEAM_CONTACT_CLEARANCE = 0.3  # back wall to the beam's near face
+
+# --- beam hook tests (cradle top only, printed to choose how the cradle locks on the beam) ---
+TEST_STUB_U = 12.0      # cradle top bar kept in front of the back wall (handle)
+TEST_STUB_DEPTH = 35.0  # back wall kept below the desk (it rests on the beam's near face)
+# option B: wide bar through the gap + separate lock pushed up behind the beam
+LOCK_TIP = 12.0         # bar tip past the beam's far face (carries the lock)
+LOCK_CLEARANCE = 0.3    # lock plate to the beam's far face
+LOCK_PLATE_T = 3.0      # lock plate thickness (against the far face)
+LOCK_PLATE_H = 15.0     # lock plate height below the bar
+LOCK_FLANGE_T = 3.0     # lock flange under the bar tip
+LOCK_TAB_W = 4.0        # lock tab width (w, from the w = 0 face)
+LOCK_NOTCH_U = 3.3      # notch in the bar tip (u)
+LOCK_TAB_TOP_U = 3.0    # tab width at its top (enters the notch freely)
+LOCK_TAB_ROOT_U = 3.45  # tab width at its root (wedges in the notch when pushed home)
+LOCK_TAB_ABOVE = 0.8    # tab top above the bar top (stays under the desk)
+# option twist: thin hook slid in flat through the gap, then the cradle turned 90 deg down
+TWIST_BAR_T = 1.8       # hook bar thickness (v)
+TWIST_W = 2.4           # hook width (w); diagonal 3.0 must turn inside the ~4 mm gap
+TWIST_ARM = 15.0        # arm down behind the beam
+TWIST_ARM_T = 3.0       # arm thickness (u)
+TWIST_ARM_CLEARANCE = 0.5  # beam's far face to the arm
+
 MIN = (bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)
 PLA = lambda: plastics.pla(process=fdm(layer_height_mm=0.2))  # noqa: E731
 RAIL_COLOR = "#2b2b2b"
 CLIP_COLOR = "#c8553d"
 PIECE_COLOR = "#5a5a5a"
-PIN_COLOR = "#d9d9d9"
+STRIP_COLOR = "#151515"
+CRADLE_COLOR = "#5a5a5a"
 
 assert HEAD_HALF_L < CHANNEL_W / 2, "clip head must turn inside the channel"
 assert (HEAD_HALF_L**2 + HEAD_HALF_W**2) ** 0.5 > CHANNEL_W / 2, "square corners must stop the turn"
 assert 2 * HEAD_HALF_W < SLOT_W, "clip head must enter the slot when aligned"
 assert SLIDER_NECK_W < SLOT_W
-assert PIN_Y - PIN_HOLE_D / 2 - CHANNEL_W / 2 >= 1.2, "pin hole wall to the channel"
-assert RAIL_W / 2 - PIN_Y - PIN_HOLE_D / 2 >= 1.2, "pin hole wall to the outside"
+assert (RAIL_W - CHANNEL_W) / 2 >= 2.4, "rail side blocks"
+assert (HOOK_T**2 + HOOK_W**2) ** 0.5 <= BEAM_GAP - 0.3, "the hook bar must turn inside the gap over the beam"
+assert HOOK_LIP > BEAM_GAP - HOOK_T, "the far arm must stay hooked when the hook is pushed up to the desk"
 
 
 def bed_chamfer(shape):
@@ -125,16 +191,6 @@ def teardrop(r, y, z):
     return bd.Pos(y, z) * bd.Circle(r) + bd.Polygon((y - k, z + k), (y, z + r * 2 ** 0.5), (y + k, z + k), align=None)
 
 
-def pin_holes(length):
-    """Teardrop pin holes into both ends of a segment, one in each side block."""
-    holes = []
-    for sy in (-1, 1):
-        face = teardrop(PIN_HOLE_D / 2, sy * PIN_Y, PIN_Z)
-        holes.append(extrude_x(face, PIN_HOLE_DEPTH + 1, x0=-length / 2 - 1))
-        holes.append(extrude_x(face, PIN_HOLE_DEPTH + 1, x0=length / 2 - PIN_HOLE_DEPTH))
-    return bd.Compound(holes)
-
-
 def screw_cut(x):
     """Through hole, countersink at the channel floor, access window through the lips."""
     hole = bd.Pos(x, 0, -1) * bd.Cylinder(SCREW_D / 2, RAIL_BASE + 2, align=MIN)
@@ -146,14 +202,13 @@ def screw_cut(x):
 
 def rail_body(length, screw_xs):
     rail = bed_chamfer(extrude_x(rail_profile(), length))
-    rail = rail - pin_holes(length)
     return rail - bd.Compound([screw_cut(x) for x in screw_xs])
 
 
 def rail_screw_xs(length):
-    """Screws SCREW_END_OFFSET from each end, plus evenly spaced ones at most ~100 apart."""
+    """Screws SCREW_END_OFFSET from each end, plus evenly spaced ones at most ~150 apart."""
     span = length - 2 * SCREW_END_OFFSET
-    n = max(1, round(span / 100.0))
+    n = max(1, round(span / 150.0))
     return [-span / 2 + i * span / n for i in range(n + 1)]
 
 
@@ -189,6 +244,190 @@ def slider_piece_body():
     return plate + slider_body(PIECE_L, PIECE_T)
 
 
+def floor_lattice(length, y_max):
+    """Diamond holes through the floor, staggered so neighbours keep LATTICE_RIB between them.
+    The floor prints flat, so the holes are simply clipped to the open area (no solid band
+    wider than FLOOR_BAND is left at the sides or the ends)."""
+    h = DIAMOND_HALF
+    pitch = 2 * h + LATTICE_RIB * 2 ** 0.5
+    x_lim = length / 2 - FLOOR_BAND
+    y_lim = y_max
+    diamond = bd.Polygon((h, 0), (0, h), (-h, 0), (0, -h), align=None)
+    holes = []
+    n = int(length / pitch) + 2
+    for i in range(-2 * n, 2 * n + 1):
+        x = i * pitch / 2
+        if abs(x) - h > x_lim:
+            continue
+        y_off = 0 if i % 2 == 0 else pitch / 2
+        for j in range(-n, n + 1):
+            y = j * pitch + y_off
+            if abs(y) - h < y_lim:
+                holes.append(bd.Pos(x, y, -1) * bd.extrude(diamond, amount=TRAY_FLOOR + 2))
+    keep = bd.Pos(0, 0, -2) * bd.Box(2 * x_lim, 2 * y_lim, TRAY_FLOOR + 4, align=MIN)
+    return keep & bd.Compound(holes)
+
+
+def tray_wall_profile(sy):
+    """Wall cross-section (y, z) at y = sy * RAIL_PITCH / 2: wall, 45 deg corbel at the top,
+    45 deg chamfer to the floor on the inside."""
+    yc, hw, hc = sy * RAIL_PITCH / 2, TRAY_WALL / 2, CORBEL_W / 2
+    flare = hc - hw
+    top, inner = TRAY_H, -sy  # inner side points to the tray centre
+    pts = [
+        (yc - hw, 0), (yc + hw, 0), (yc + hw, top - flare), (yc + hc, top),
+        (yc - hc, top), (yc - hw, top - flare),
+    ]
+    wall = bd.Polygon(*pts, align=None)
+    yi = yc + inner * hw
+    gusset = bd.Polygon(
+        (yi - inner * 0.01, TRAY_FLOOR - 0.01), (yi + inner * FLOOR_CHAMFER, TRAY_FLOOR - 0.01),
+        (yi - inner * 0.01, TRAY_FLOOR + FLOOR_CHAMFER), align=None,
+    )
+    return wall + gusset
+
+
+def tray_body():
+    """Tray module in print (= use) orientation: floor on the bed, sliders on top."""
+    out_w = RAIL_PITCH + TRAY_WALL
+    floor = bed_chamfer(bd.Box(TRAY_L, out_w, TRAY_FLOOR, align=MIN))
+    y_max = RAIL_PITCH / 2 - TRAY_WALL / 2 - FLOOR_CHAMFER - FLOOR_BAND
+    floor = floor - floor_lattice(TRAY_L, y_max)
+    walls = [extrude_x(tray_wall_profile(sy), TRAY_L) for sy in (-1, 1)]
+    tray = floor + bd.Compound(walls)
+    # cable notch in each wall between the slider segments, open from the top
+    notch_l = TRAY_L - 2 * SLIDER_SEG_L
+    notch = bd.Pos(0, 0, NOTCH_FLOOR_H) * bd.Box(notch_l, RAIL_PITCH + CORBEL_W + 2, TRAY_H, align=MIN)
+    tray = tray - notch
+    seg_x = TRAY_L / 2 - SLIDER_SEG_L / 2
+    # diamond window in each wall panel under a slider (45 deg top: prints standing)
+    z0 = TRAY_FLOOR + FLOOR_CHAMFER + WALL_WINDOW_MARGIN
+    z1 = TRAY_H - (CORBEL_W - TRAY_WALL) / 2 - WALL_WINDOW_MARGIN
+    h = min((z1 - z0) / 2, SLIDER_SEG_L / 2 - 2 * WALL_WINDOW_MARGIN)
+    zc = (z0 + z1) / 2
+    plane = bd.Plane(origin=(0, -(RAIL_PITCH / 2 + CORBEL_W), 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+    windows = [
+        bd.extrude(plane * bd.Polygon((x + h, zc), (x, zc + h), (x - h, zc), (x, zc - h), align=None),
+                   amount=RAIL_PITCH + 2 * CORBEL_W, dir=(0, 1, 0))
+        for x in (-seg_x, seg_x)
+    ]
+    tray = tray - bd.Compound(windows)
+    sliders = [
+        bd.Pos(sx * seg_x, sy * RAIL_PITCH / 2, 0) * slider_body(SLIDER_SEG_L, TRAY_H)
+        for sx in (-1, 1) for sy in (-1, 1)
+    ]
+    return tray + bd.Compound(sliders)
+
+
+def cradle_dims():
+    """Key u/v positions of the cradle (u from the outlet face side, v = 0 at the desk)."""
+    b, c = CRADLE_BAR, STRIP_CLEARANCE
+    tc, hc = STRIP_T + 2 * c, STRIP_W + 2 * c           # cavity
+    hook_top = -BEAM_GAP + HOOK_T                       # top of the hook bar (below the desk)
+    v_top = hook_top - b                                # cavity top
+    v_bot = v_top - hc                                  # cavity bottom
+    u_back = tc + b                                     # back wall outer face
+    u_beam = u_back + BEAM_CONTACT_CLEARANCE            # beam near face
+    u_lip = u_beam + BEAM_W + HOOK_CLEARANCE            # lip inner face
+    return dict(b=b, tc=tc, hook_top=hook_top, v_top=v_top, v_bot=v_bot,
+                u_back=u_back, u_beam=u_beam, u_lip=u_lip)
+
+
+def cradle_profile():
+    """Cradle frame in (u, v): u from the outlet face (0) to the back, v = 0 at the desk and
+    negative down. Open frame around the strip's cross-section and lips over the face edges.
+    The hook over the beam is added in cradle_body (it is narrower than the frame)."""
+    d = cradle_dims()
+    b, tc, ht, v_top, v_bot = d["b"], d["tc"], d["hook_top"], d["v_top"], d["v_bot"]
+    u_back, u_lip = d["u_back"], d["u_lip"]
+    rects = [
+        ((-b, v_top), (u_back, ht)),                               # top bar over the strip
+        ((tc, v_bot - b), (u_back, ht)),                           # back wall (rests on the beam face)
+        ((-b, v_bot - b), (u_back, v_bot)),                        # bottom bar
+        ((-b, v_top - CRADLE_LIP), (0, ht)),                       # top front lip
+        ((-b, v_bot - b), (0, v_bot + CRADLE_LIP)),                # bottom front lip
+    ]
+    frame = None
+    for (u0, v0), (u1, v1) in rects:
+        r = bd.Pos((u0 + u1) / 2, (v0 + v1) / 2) * bd.Rectangle(u1 - u0, v1 - v0)
+        frame = r if frame is None else frame + r
+    return frame  # square inner corners: chamfers there kept the strip from sliding in
+
+
+def cradle_body():
+    """Cradle in print orientation: frame profile flat on the bed, CRADLE_W tall, plus the
+    twist hook at the w = 0 edge: a HOOK_T x HOOK_W bar over the beam and an arm down
+    behind it. To fit it, slide the cradle in lying flat (hook bar standing in the gap),
+    then turn it 90 deg down about the bar: the arm drops behind the beam."""
+    pieces = [bd.extrude(f, amount=CRADLE_W, dir=(0, 0, 1)) for f in cradle_profile().faces()]
+    body = pieces[0]
+    for piece in pieces[1:]:
+        body = body + piece  # faces of the profile have mixed normals: extrude each up, then fuse
+    d = cradle_dims()
+    bar = box_uvw(d["u_back"] - 0.01, -BEAM_GAP, d["u_lip"] + HOOK_LIP_W, d["hook_top"], 0, HOOK_W)
+    arm = box_uvw(d["u_lip"], -BEAM_GAP - HOOK_LIP, d["u_lip"] + HOOK_LIP_W, d["hook_top"], 0, HOOK_W)
+    return bed_chamfer(body + bar + arm)
+
+
+def box_uvw(u0, v0, u1, v1, w0, w1):
+    """Axis-aligned block in cradle print coordinates (u = X, v = Y, w = Z)."""
+    return bd.Pos((u0 + u1) / 2, (v0 + v1) / 2, w0) * bd.Box(u1 - u0, v1 - v0, w1 - w0, align=MIN)
+
+
+def hook_test_stub(bar_t, bar_w, bar_u1):
+    """Common part of the hook tests: a stub of the cradle's top bar and back wall (full
+    CRADLE_W) and the hook bar over the beam from the back wall to bar_u1, bar_w wide."""
+    d = cradle_dims()
+    top = -BEAM_GAP + bar_t
+    stub = box_uvw(d["u_back"] - CRADLE_BAR - TEST_STUB_U, top - CRADLE_BAR, d["u_back"], top, 0, CRADLE_W)
+    wall = box_uvw(d["u_back"] - CRADLE_BAR, -TEST_STUB_DEPTH, d["u_back"], top, 0, CRADLE_W)
+    bar = box_uvw(d["u_back"] - 0.01, -BEAM_GAP, bar_u1, top, 0, bar_w)
+    return stub + wall + bar
+
+
+def lock_dims():
+    d = cradle_dims()
+    u_far = d["u_beam"] + BEAM_W
+    u_plate = u_far + LOCK_CLEARANCE
+    u_tip = u_far + LOCK_TIP
+    u_tab = (u_plate + LOCK_PLATE_T + u_tip) / 2
+    return u_far, u_plate, u_tip, u_tab
+
+
+def hook_b_body():
+    """Option B hook: full-width bar through the gap, tip past the beam with a notch."""
+    u_far, u_plate, u_tip, u_tab = lock_dims()
+    hook = hook_test_stub(HOOK_T, CRADLE_W, u_tip)
+    notch = box_uvw(u_tab - LOCK_NOTCH_U / 2, -BEAM_GAP - 1, u_tab + LOCK_NOTCH_U / 2, -BEAM_GAP + HOOK_T + 1,
+                    -1, LOCK_TAB_W + 0.3)
+    return bed_chamfer(hook - notch)
+
+
+def lock_b_body():
+    """Option B lock, in the same (use) coordinates: plate behind the beam, flange under the
+    bar tip, tapered tab up through the notch (wedges when pushed home)."""
+    u_far, u_plate, u_tip, u_tab = lock_dims()
+    v_bar = -BEAM_GAP
+    plate = box_uvw(u_plate, v_bar - LOCK_PLATE_H, u_plate + LOCK_PLATE_T, v_bar - 0.05, 0, CRADLE_W)
+    flange = box_uvw(u_plate, v_bar - LOCK_FLANGE_T, u_tip, v_bar - 0.05, 0, CRADLE_W)
+    v_top = v_bar + HOOK_T + LOCK_TAB_ABOVE
+    a, b = LOCK_TAB_ROOT_U / 2, LOCK_TAB_TOP_U / 2
+    tab_face = bd.Polygon((u_tab - a, v_bar - 0.1), (u_tab + a, v_bar - 0.1), (u_tab + b, v_top), (u_tab - b, v_top),
+                          align=None)
+    tab = bd.extrude(tab_face, amount=LOCK_TAB_W, dir=(0, 0, 1))
+    return bed_chamfer(plate + flange + tab)
+
+
+def hook_twist_body():
+    """Twist hook: thin bar (TWIST_BAR_T x TWIST_W) at the w = 0 edge with an arm down behind
+    the beam; slid in flat through the gap, then the cradle is turned 90 deg about the bar."""
+    d = cradle_dims()
+    u_arm = d["u_beam"] + BEAM_W + TWIST_ARM_CLEARANCE
+    hook = hook_test_stub(TWIST_BAR_T, TWIST_W, u_arm + TWIST_ARM_T)
+    arm = box_uvw(u_arm, -BEAM_GAP - TWIST_ARM, u_arm + TWIST_ARM_T, -BEAM_GAP + TWIST_BAR_T, 0, TWIST_W)
+    return bed_chamfer(hook + arm)
+
+
 def head_outline():
     """Clip head plan: HEAD_HALF_L along Y, two diagonal corners rounded so it turns one
     way only (clockwise seen from the knob); the two square corners stop it a quarter turn later."""
@@ -202,12 +441,12 @@ def head_outline():
     return rect & keep
 
 
-def twist_clip_body(preload, marks, clamp_t=CLIP_CLAMP_T):
+def twist_clip_body(clearance, marks, clamp_t=CLIP_CLAMP_T):
     """Clip in print orientation: knob on the bed, stem up, head on top.
 
     In use the knob sits against the rail face (or under a clamped part of clamp_t); at
-    depth d the clip is at z = KNOB_T + clamp_t + d. The head's 45 deg cone matches the
-    lips' V, wider by `preload` so it wedges tight when turned."""
+    depth d the clip is at z = KNOB_T + clamp_t + d. The head's 45 deg cone runs parallel
+    to the lips' V, `clearance` inside it (measured across), and rests on it in use."""
     z_face = KNOB_T + clamp_t
     knob = bd.extrude(bd.SlotOverall(KNOB_L, KNOB_W, rotation=90), amount=KNOB_T)
     knob = bed_chamfer(knob)
@@ -217,9 +456,9 @@ def twist_clip_body(preload, marks, clamp_t=CLIP_CLAMP_T):
     ]
     knob = knob - bd.Compound(holes)
 
-    # cone r(d) = SLOT_W/2 + preload + (d - LIP_T): from r = 2 to past the head's far end
+    # cone r(d) = SLOT_W/2 - clearance + (d - LIP_T): from r = 2 to past the head's far end
     r0 = 2.0
-    d0 = LIP_T + r0 - SLOT_W / 2 - preload
+    d0 = LIP_T + r0 - SLOT_W / 2 + clearance
     cone_h = HEAD_BOTTOM_D - d0
     cone = bd.Pos(0, 0, z_face + d0) * bd.Cone(r0, r0 + cone_h, cone_h, align=MIN)
     head = bd.Pos(0, 0, z_face + d0) * bd.extrude(head_outline(), amount=cone_h)
@@ -240,7 +479,7 @@ def finish(part, label, color, printed=True):
 
 @model
 def rail_test():
-    """Short rail segment for the fit test (print 2 to test the pin joint)."""
+    """Short rail segment for the fit test."""
     return finish(rail_body(RAIL_TEST_L, [SCREW_TEST_X]), "rail_test", RAIL_COLOR)
 
 
@@ -256,23 +495,153 @@ def slider_piece():
 
 
 @model
-def clip_p0():
-    return finish(twist_clip_body(PRELOADS[0], 1), "clip_p0", CLIP_COLOR)
+def clip():
+    """Stop clip (print orientation). One marker hole: the approved clearance."""
+    return finish(twist_clip_body(CLIP_CLEARANCE, 1), "clip", CLIP_COLOR)
 
 
 @model
-def clip_p2():
-    return finish(twist_clip_body(PRELOADS[1], 2), "clip_p2", CLIP_COLOR)
+def tray_module():
+    tray = tray_body()
+    stop_reach = TRAY_L / 2 + STOP_GAP + KNOB_W / 2 + HEAD_HALF_W
+    assert stop_reach <= RAIL_L / 2, "a tray and its two stop clip heads must fit one rail segment pair"
+    bb = tray.bounding_box()
+    assert max(bb.size.X, bb.size.Y) <= 250 and bb.size.Z <= 250
+    return finish(tray, "tray_module", TRAY_COLOR)
 
 
 @model
-def clip_p4():
-    return finish(twist_clip_body(PRELOADS[2], 3), "clip_p4", CLIP_COLOR)
+def strip_cradle():
+    """Power strip cradle (print 2)."""
+    return finish(cradle_body(), "strip_cradle", CRADLE_COLOR)
+
+
+@model
+def rails_plate():
+    """One 800 mm rail (4 segments) on one bed, print orientation."""
+    seg = rail_segment().shape
+    gap = 8.0
+    n = round(RUN_L / RAIL_L)
+    parts = [
+        finish(bd.Pos(0, (i - (n - 1) / 2) * (RAIL_W + gap), 0) * seg, f"rail_segment_{i + 1}", RAIL_COLOR)
+        for i in range(n)
+    ]
+    return bd.Compound(children=parts, label="trilho_x4")
+
+
+@model
+def cradles_plate():
+    """The two power strip cradles on one bed, print orientation."""
+    cradle = strip_cradle().shape
+    parts = [finish(bd.Pos(0, -i * 100.0, 0) * cradle, f"cradle_{i + 1}", CRADLE_COLOR) for i in range(2)]
+    return bd.Compound(children=parts, label="bercos_filtro")
+
+
+@model
+def hook_b():
+    return finish(hook_b_body(), "hook_b", CRADLE_COLOR)
+
+
+@model
+def lock_b():
+    return finish(lock_b_body(), "lock_b", CLIP_COLOR)
+
+
+@model
+def hook_twist():
+    return finish(hook_twist_body(), "hook_twist", CRADLE_COLOR)
+
+
+def hook_twist_final_test_body():
+    """Stub of the final cradle top with its twist hook (HOOK_* sizes), to test on the beam."""
+    d = cradle_dims()
+    hook = hook_test_stub(HOOK_T, HOOK_W, d["u_lip"] + HOOK_LIP_W)
+    arm = box_uvw(d["u_lip"], -BEAM_GAP - HOOK_LIP, d["u_lip"] + HOOK_LIP_W, d["hook_top"], 0, HOOK_W)
+    return bed_chamfer(hook + arm)
+
+
+@model
+def hook_twist_final_test():
+    return finish(hook_twist_final_test_body(), "hook_twist_final_test", CRADLE_COLOR)
+
+
+@model
+def hook_tests_on_beam():
+    """Both hook tests in use (print coordinates = cradle coordinates), on a piece of beam
+    under a piece of desk: option B at w = 0..10, the twist hook 30 mm along the beam."""
+    d = cradle_dims()
+    beam = box_uvw(d["u_beam"], -BEAM_GAP - BEAM_H, d["u_beam"] + BEAM_W, -BEAM_GAP, -20, 60)
+    desk = box_uvw(0, 0, 120, 10, -20, 60)
+    return bd.Compound(children=[
+        finish(beam, "beam", "#1a1a1a", printed=False),
+        finish(desk, "desk", "#6b4a33", printed=False),
+        finish(hook_b().shape, "hook_b", CRADLE_COLOR),
+        finish(lock_b().shape, "lock_b", CLIP_COLOR),
+        finish(bd.Pos(0, 0, 30) * hook_twist().shape, "hook_twist", CRADLE_COLOR),
+    ], label="ganchos_teste")
+
+
+@model
+def hook_tests_plate():
+    """The three hook test parts laid flat on the bed (w = 0 down)."""
+    return bd.Compound(children=[
+        finish(hook_b().shape, "hook_b", CRADLE_COLOR),
+        finish(bd.Pos(0, -50, 0) * lock_b().shape, "lock_b", CLIP_COLOR),
+        finish(bd.Pos(0, 50, 0) * hook_twist().shape, "hook_twist", CRADLE_COLOR),
+    ], label="ganchos_teste_mesa")
+
+
+@model
+def desk_layout():
+    """Use orientation, desk underside at z = 0 (parts hang below): two rails of RUN_L
+    (y = 0 at the back edge, front is -Y), two tray modules at the far end, stop clips."""
+    seg = rail_segment().shape
+    tray = tray_module().shape
+    stop = clip().shape
+    n_seg = round(RUN_L / RAIL_L)
+    parts = []
+    for r, yc in (("back", -BACK_RAIL_OFFSET), ("front", -BACK_RAIL_OFFSET - RAIL_PITCH)):
+        for i in range(n_seg):
+            x = RAIL_L / 2 + i * RAIL_L
+            parts.append(finish(bd.Pos(x, yc, 0) * bd.Rot(180, 0, 0) * seg, f"rail_{r}_{i + 1}", RAIL_COLOR))
+    y_mid = -BACK_RAIL_OFFSET - RAIL_PITCH / 2
+    z_tray = -RAIL_H - SLIDER_GAP - TRAY_H
+    # one tray centred on each of the last two segment pairs; stops at both ends of each
+    # tray, one shared clip on the joint between two neighbouring trays
+    stop_off = TRAY_L / 2 + STOP_GAP + KNOB_W / 2
+    centres = [RUN_L - RAIL_L / 2 - k * RAIL_L for k in range(2)]
+    for k, x in enumerate(centres):
+        parts.append(finish(bd.Pos(x, y_mid, z_tray) * tray, f"tray_{k + 1}", TRAY_COLOR))
+    joints = [x + RAIL_L / 2 for x in centres if x + RAIL_L in centres]
+    stop_xs = [min(centres) - stop_off, max(centres) + stop_off] + joints
+    for xs in stop_xs:
+        for r, yc in (("back", -BACK_RAIL_OFFSET), ("front", -BACK_RAIL_OFFSET - RAIL_PITCH)):
+            parts.append(finish(bd.Pos(xs, yc, -RAIL_H - KNOB_T) * stop, f"stop_{r}_{round(xs)}", CLIP_COLOR))
+    # power strip on its side in front of the front rail, outlets toward the trays (+Y)
+    # frame beam (not printed) and the strip hanging on it in two cradles, outlets toward the trays
+    beam = bd.Pos(RUN_L / 2, -BEAM_Y - BEAM_W / 2, -BEAM_GAP - BEAM_H / 2) * bd.Box(RUN_L, BEAM_W, BEAM_H)
+    parts.append(finish(beam, "frame_beam", "#1a1a1a", printed=False))
+    d = cradle_dims()
+    y0 = d["u_beam"] - BEAM_Y                      # y of the cradle's u = 0
+    y_face = y0 - STRIP_CLEARANCE
+    assert y_face - (-BACK_RAIL_OFFSET - RAIL_PITCH - TRAY_WALL / 2) <= -PLUG_SPACE, "room for the plugs"
+    x0 = 20.0
+    strip = bd.Box(STRIP_L, STRIP_T, STRIP_W)
+    strip = bd.fillet(strip.edges().filter_by(bd.Axis.X), 5.0)  # the real strip has rounded edges
+    strip = bd.Pos(x0 + STRIP_L / 2, y_face - STRIP_T / 2, d["v_top"] - STRIP_CLEARANCE - STRIP_W / 2) * strip
+    parts.append(finish(strip, "power_strip", STRIP_COLOR, printed=False))
+    cradle = strip_cradle().shape
+    for i, xc in enumerate((x0 + CRADLE_INSET, x0 + STRIP_L - CRADLE_INSET - CRADLE_W)):
+        # print (u, v, w) -> use: u toward -Y, v = z, w toward -x
+        to_use = bd.Plane(origin=(xc + CRADLE_W, y0, 0), x_dir=(0, -1, 0), z_dir=(-1, 0, 0))
+        placed = to_use.location * cradle
+        parts.append(finish(placed, f"cradle_{i + 1}", CRADLE_COLOR))
+    return bd.Compound(children=parts, label="trilho_mesa")
 
 
 @model
 def test_assembly():
-    """Test kit as mounted, in rail print orientation (slot up): two rails pinned end to
+    """Test kit as mounted, in rail print orientation (slot up): two rails butted end to
     end, the slider piece across the joint, a stop clip locked near each outer end."""
     rail = rail_test().shape
     half = RAIL_TEST_L / 2
@@ -280,16 +649,12 @@ def test_assembly():
         finish(bd.Pos(-half, 0, 0) * rail, "rail_a", RAIL_COLOR),
         finish(bd.Pos(half, 0, 0) * rail, "rail_b", RAIL_COLOR),
     ]
-    pin_plane = bd.Plane(origin=(-PIN_HOLE_DEPTH + 1, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
-    for sy in (-1, 1):
-        rod = bd.extrude(pin_plane * (bd.Pos(sy * PIN_Y, PIN_Z) * bd.Circle(PIN_D / 2)), amount=2 * PIN_HOLE_DEPTH - 2)
-        parts.append(finish(rod, f"pin_{'r' if sy > 0 else 'l'}", PIN_COLOR, printed=False))
     piece = bd.Pos(0, 0, RAIL_H + SLIDER_GAP + PIECE_T) * bd.Rot(180, 0, 0) * slider_piece().shape
     parts.append(finish(piece, "slider_piece", PIECE_COLOR))
-    clip = clip_p0().shape
+    stop = clip().shape
     for sx in (-1, 1):
         x = sx * (RAIL_TEST_L - STOP_INSET)
-        placed = bd.Pos(x, 0, RAIL_H + CLIP_CLAMP_T + KNOB_T) * bd.Rot(180, 0, 0) * clip
+        placed = bd.Pos(x, 0, RAIL_H + CLIP_CLAMP_T + KNOB_T) * bd.Rot(180, 0, 0) * stop
         parts.append(finish(placed, f"stop_{'l' if sx < 0 else 'r'}", CLIP_COLOR))
     return bd.Compound(children=parts, label="trilho_teste")
 
@@ -305,9 +670,9 @@ def test_kit_plate():
         finish(bd.Pos(-25, -y_rail, 0) * rail, "rail_test_2", RAIL_COLOR),
         finish(bd.Pos(35, 0, 0) * bd.Rot(0, 0, 90) * slider_piece().shape, "slider_piece", PIECE_COLOR),
     ]
-    for i, clip in enumerate((clip_p0, clip_p2, clip_p4)):
-        parts.append(finish(bd.Pos(-25 + (i - 1) * (KNOB_W + gap), -y_rail - RAIL_W / 2 - gap - KNOB_L / 2, 0)
-                            * clip().shape, clip.__name__, CLIP_COLOR))
+    for i in range(2):
+        parts.append(finish(bd.Pos(-25 + (i - 0.5) * (KNOB_W + gap), -y_rail - RAIL_W / 2 - gap - KNOB_L / 2, 0)
+                            * clip().shape, f"clip_{i + 1}", CLIP_COLOR))
     return bd.Compound(children=parts, label="trilho_kit_teste")
 
 
@@ -315,8 +680,17 @@ if __name__ == "__main__":
     rail_test()
     rail_segment()
     slider_piece()
-    clip_p0()
-    clip_p2()
-    clip_p4()
+    clip()
     test_assembly()
     test_kit_plate()
+    tray_module()
+    strip_cradle()
+    rails_plate()
+    cradles_plate()
+    hook_b()
+    lock_b()
+    hook_twist()
+    hook_tests_on_beam()
+    hook_tests_plate()
+    hook_twist_final_test()
+    desk_layout()
