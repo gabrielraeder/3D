@@ -111,14 +111,22 @@ PLUG_SPACE = 60.0       # minimum strip outlet face to tray front wall (plug + c
 # --- desk frame beam the cradles hang on (no screws in the desk) ---
 BEAM_W = 20.0           # beam width (horizontal, across the desk)
 BEAM_H = 40.0           # beam height (its bottom is 45 below the top, as measured)
-BEAM_GAP = 4.0          # gap between the desk top and the beam top (measured ~4)
+BEAM_GAP = 5.0          # gap over the beam: first measured 5; the 3rd hook test showed ~1 mm more over the shim
 BEAM_Y = 350.0          # back edge of the top to the beam's near (tray side) face
 # twist hook (tested on the desk): a thin hook at one edge of the cradle slides in flat
 # through the gap over the beam, then the cradle is turned 90 deg down about the hook bar
-HOOK_T = 2.0            # hook bar height in the gap
-HOOK_W = 3.0            # hook width (stands in the gap while sliding in flat; up to ~4 passes)
+HOOK_T = 3.3            # hook bar height in the gap
+HOOK_W = 3.3            # hook width (stands in the gap while sliding in flat; up to ~4 passes)
+HOOK_CHAMFER = 0.9      # 45 deg chamfer on the bar's 4 long edges: a thicker bar that still turns
+                        # in the gap (turning diameter as the tested 2.0 x 3.0 bar, ~3.6 mm)
+FRAME_TOP_ABOVE_BEAM = 2.2  # cradle frame top above the beam top (the bar alone is taller)
+CALCO_REACH = 4.6       # shim along the whole cradle top reaches this far above the beam top: just
+                        # under the desk, so the cradle cannot lift or rock (3rd test: +1 mm possible)
+CALCO_EDGE_CHAMFER = 1.5  # 45 deg off the shim's top edge on the hook side: that edge rises while
+                          # the cradle turns, and would hit the desk
 HOOK_LIP = 15.0         # arm down behind the beam's far face
-HOOK_LIP_W = 5.0        # arm thickness (along the bar: not limited by the gap)
+HOOK_LIP_W = 5.0        # arm thickness at its bottom (along the bar: not limited by the gap)
+HOOK_ARM_ROOT = 10.0    # arm thickness at the bar: gusset on the outer side, where a pull bends it
 HOOK_CLEARANCE = 0.5    # beam's far face to the arm
 BEAM_CONTACT_CLEARANCE = 0.3  # back wall to the beam's near face
 
@@ -156,7 +164,10 @@ assert (HEAD_HALF_L**2 + HEAD_HALF_W**2) ** 0.5 > CHANNEL_W / 2, "square corners
 assert 2 * HEAD_HALF_W < SLOT_W, "clip head must enter the slot when aligned"
 assert SLIDER_NECK_W < SLOT_W
 assert (RAIL_W - CHANNEL_W) / 2 >= 2.4, "rail side blocks"
-assert (HOOK_T**2 + HOOK_W**2) ** 0.5 <= BEAM_GAP - 0.3, "the hook bar must turn inside the gap over the beam"
+HOOK_TURN_D = 2 * max(((HOOK_T / 2 - HOOK_CHAMFER) ** 2 + (HOOK_W / 2) ** 2) ** 0.5,
+                      ((HOOK_T / 2) ** 2 + (HOOK_W / 2 - HOOK_CHAMFER) ** 2) ** 0.5)
+assert HOOK_TURN_D <= BEAM_GAP - 0.3, "the hook bar must turn inside the gap over the beam"
+assert CALCO_REACH <= BEAM_GAP - 0.4, "the shims must leave room to lift the bar for the turn"
 assert HOOK_LIP > BEAM_GAP - HOOK_T, "the far arm must stay hooked when the hook is pushed up to the desk"
 
 
@@ -323,7 +334,7 @@ def cradle_dims():
     """Key u/v positions of the cradle (u from the outlet face side, v = 0 at the desk)."""
     b, c = CRADLE_BAR, STRIP_CLEARANCE
     tc, hc = STRIP_T + 2 * c, STRIP_W + 2 * c           # cavity
-    hook_top = -BEAM_GAP + HOOK_T                       # top of the hook bar (below the desk)
+    hook_top = -BEAM_GAP + FRAME_TOP_ABOVE_BEAM         # top of the cradle frame (below the desk)
     v_top = hook_top - b                                # cavity top
     v_bot = v_top - hc                                  # cavity bottom
     u_back = tc + b                                     # back wall outer face
@@ -363,10 +374,42 @@ def cradle_body():
     body = pieces[0]
     for piece in pieces[1:]:
         body = body + piece  # faces of the profile have mixed normals: extrude each up, then fuse
+    return bed_chamfer(body) + twist_hook() + calcos()
+
+
+def hook_section():
+    """Bar cross-section in (v, w): HOOK_T x HOOK_W, 45 deg chamfers on the 4 corners."""
+    v0, v1, w1, k = -BEAM_GAP, -BEAM_GAP + HOOK_T, HOOK_W, HOOK_CHAMFER
+    return bd.Polygon((v0 + k, 0), (v1 - k, 0), (v1, k), (v1, w1 - k), (v1 - k, w1), (v0 + k, w1),
+                      (v0, w1 - k), (v0, k), align=None)
+
+
+def twist_hook():
+    """Hook bar over the beam (chamfered section, turns in the gap) plus the arm behind it,
+    tapered from HOOK_ARM_ROOT at the bar to HOOK_LIP_W at its bottom (the outer side is
+    free: only the width HOOK_W goes through the gap), at w = 0 .. HOOK_W."""
     d = cradle_dims()
-    bar = box_uvw(d["u_back"] - 0.01, -BEAM_GAP, d["u_lip"] + HOOK_LIP_W, d["hook_top"], 0, HOOK_W)
-    arm = box_uvw(d["u_lip"], -BEAM_GAP - HOOK_LIP, d["u_lip"] + HOOK_LIP_W, d["hook_top"], 0, HOOK_W)
-    return bed_chamfer(body + bar + arm)
+    u0, vb, vt = d["u_lip"], -BEAM_GAP - HOOK_LIP, -BEAM_GAP + HOOK_T
+    plane = bd.Plane(origin=(d["u_back"] - 0.01, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
+    bar = bd.extrude(plane * hook_section(), amount=u0 + HOOK_ARM_ROOT - d["u_back"] + 0.01, dir=(1, 0, 0))
+    arm_face = bd.Polygon((u0, vb), (u0 + HOOK_LIP_W, vb), (u0 + HOOK_ARM_ROOT, -BEAM_GAP), (u0 + HOOK_ARM_ROOT, vt),
+                          (u0, vt), align=None)
+    arm = bd.extrude(arm_face, amount=HOOK_W, dir=(0, 0, 1))
+    top_edges = [e for e in arm.edges().filter_by(bd.Axis.X)
+                 if abs(e.center().Y - vt) < 1e-6 and min(abs(e.center().Z), abs(e.center().Z - HOOK_W)) < 1e-6]
+    arm = bd.chamfer(top_edges, HOOK_CHAMFER)  # same chamfer as the bar: the arm root turns in the gap too
+    return bar + arm
+
+
+def calcos():
+    """Shim along the whole cradle top (front lip to the back wall, full width) reaching just
+    under the desk; its top edge on the hook side (w = 0) is chamfered so it clears the desk
+    while the cradle turns. Prints from the bed up (w is up in print): no overhang."""
+    d = cradle_dims()
+    v0, v1, k = d["hook_top"] - 0.01, -BEAM_GAP + CALCO_REACH, CALCO_EDGE_CHAMFER
+    face = bd.Polygon((v0, 0), (v1 - k, 0), (v1, k), (v1, CRADLE_W), (v0, CRADLE_W), align=None)
+    plane = bd.Plane(origin=(-d["b"], 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
+    return bd.extrude(plane * face, amount=d["u_back"] + d["b"], dir=(1, 0, 0))
 
 
 def box_uvw(u0, v0, u1, v1, w0, w1):
@@ -557,7 +600,21 @@ def hook_twist_final_test_body():
     d = cradle_dims()
     hook = hook_test_stub(HOOK_T, HOOK_W, d["u_lip"] + HOOK_LIP_W)
     arm = box_uvw(d["u_lip"], -BEAM_GAP - HOOK_LIP, d["u_lip"] + HOOK_LIP_W, d["hook_top"], 0, HOOK_W)
-    return bed_chamfer(hook + arm)
+    return bed_chamfer(hook + arm)  # as printed for the 2nd hook test (no gusset)
+
+
+def hook_twist_v3_test_body():
+    """Same stub as the hook tests, cut from the real cradle: chamfered thick hook bar,
+    gusseted arm and the shim next to the beam."""
+    d = cradle_dims()
+    keep = box_uvw(d["u_back"] - CRADLE_BAR - TEST_STUB_U, -TEST_STUB_DEPTH, d["u_lip"] + HOOK_ARM_ROOT + 1, 1,
+                   -1, CRADLE_W + 1)
+    return cradle_body() & keep
+
+
+@model
+def hook_twist_v3_test():
+    return finish(hook_twist_v3_test_body(), "hook_twist_v3_test", CRADLE_COLOR)
 
 
 @model
@@ -693,4 +750,5 @@ if __name__ == "__main__":
     hook_tests_on_beam()
     hook_tests_plate()
     hook_twist_final_test()
+    hook_twist_v3_test()
     desk_layout()

@@ -9,7 +9,7 @@ Sistema impresso para organizar os cabos embaixo da mesa:
 
 O canal é igual ao do perfil de alumínio **V-slot 2020**: abertura de 6,2 mm, abas de 1,8 mm, "V" de 45° e canal de 11 mm. Os clipes e as corrediças também servem num perfil de alumínio.
 
-![preview](v1.3/preview.png)
+![preview](v1.4/preview.png)
 
 **Ferramenta:** text-to-cad (build123d), porque são peças que encaixam, deslizam e travam, e dava para checar o giro, as folgas e a interferência no modelo. Fonte: `trilho_cabos.py`.
 
@@ -21,23 +21,24 @@ O canal é igual ao do perfil de alumínio **V-slot 2020**: abertura de 6,2 mm, 
 trilho-cabos/
 ├── trilho_cabos.py   ← fonte paramétrica (gera a versão atual)
 ├── README.md
-├── v1.3/             ← ATUAL: arquivos finais + previews (berço encaixado por baixo na viga do quadro, sem parafuso)
+├── v1.4/             ← ATUAL: arquivos finais + previews (berço com gancho que gira na viga do quadro, sem parafuso)
+├── v1.3/             ← INVÁLIDA: o berço dela não entra na viga (ver Histórico)
 ├── v1.2/             ← berço para filtro de 45 mm, parafusado no tampo
 ├── v1.1/             ← bandeja de 180 mm; berço pequeno demais (filtro de 40 mm)
 ├── v1/               ← versão anterior (bandeja de 200 mm, sem espaço para batente num par de trilhos)
 └── teste/            ← kit de teste já impresso (trilho de 20 mm com pinos, corrediça)
 ```
 
-Cada versão tem o conjunto completo: os arquivos que não mudaram foram copiados da versão anterior. Os arquivos de `teste/` saíram de uma versão anterior do script, com trilho de 20 mm e pinos de emenda. O canal é o mesmo, então as folgas aprovadas valem para a `v1.3`. A peça de corrediça de teste serve de gabarito de alinhamento nas emendas.
+Cada versão tem o conjunto completo: os arquivos que não mudaram foram copiados da versão anterior. Os arquivos de `teste/` saíram de uma versão anterior do script, com trilho de 20 mm e pinos de emenda. O canal é o mesmo, então as folgas aprovadas valem para a `v1.4`. A peça de corrediça de teste serve de gabarito de alinhamento nas emendas.
 
 ## Arquivos para imprimir
 
 | Peça | Arquivo | Qtd. | Medidas (mm) | PLA aprox. |
 | --- | --- | --- | --- | --- |
-| Segmento de trilho | `v1.3/trilho-cabos-trilhos-x4.3mf` (4 segmentos = 1 trilho de 800 mm; imprima 2×) ou `v1.3/trilho-cabos-trilho-200.stl` | 8 | 200 × 16 × 9,5 | ~23 g cada |
-| Bandeja | `v1.3/trilho-cabos-bandeja.3mf` ou `v1.3/trilho-cabos-bandeja.stl` | 1 por par de segmentos (2 no layout) | 180 × 110 × 41 | ~41 g cada |
-| Berço do filtro | `v1.3/trilho-cabos-bercos-filtro.3mf` (os 2 na mesa) ou `v1.3/trilho-cabos-berco-filtro.stl` | 2 | 80 × 91 × 10 | ~12 g cada |
-| Clipe/batente | `v1.3/trilho-cabos-clipe.stl` | 2 por par de trilhos, nas pontas de cada bandeja; entre 2 bandejas vizinhas, 1 na emenda (6 no layout) | 24 × 11 × 10 | ~1,5 g |
+| Segmento de trilho | `v1.4/trilho-cabos-trilhos-x4.3mf` (4 segmentos = 1 trilho de 800 mm; imprima 2×) ou `v1.4/trilho-cabos-trilho-200.stl` | 8 | 200 × 16 × 9,5 | ~23 g cada |
+| Bandeja | `v1.4/trilho-cabos-bandeja.3mf` ou `v1.4/trilho-cabos-bandeja.stl` | 1 por par de segmentos (2 no layout) | 180 × 110 × 41 | ~41 g cada |
+| Berço do filtro | `v1.4/trilho-cabos-bercos-filtro.3mf` (os 2 na mesa) ou `v1.4/trilho-cabos-berco-filtro.stl` | 2 | 87 × 93 × 10 | ~13 g cada; **4 paredes e 100% de infill** |
+| Clipe/batente | `v1.4/trilho-cabos-clipe.stl` | 2 por par de trilhos, nas pontas de cada bandeja; entre 2 bandejas vizinhas, 1 na emenda (6 no layout) | 24 × 11 × 10 | ~1,5 g |
 
 **Parafusos:** de madeira, 3,5 × 16 mm de **cabeça chata**. São 16 para os trilhos (2 por segmento). Os berços não usam parafuso.
 
@@ -58,22 +59,26 @@ Para o filtro **Clamper Energia 8** (240 × 80 × 45 mm, medidas por fora), de l
   - Os cantos internos são retos, **sem chanfro**.
 - **Abas:** duas abas de 8 mm seguram as bordas da face das tomadas. Elas não cobrem nenhuma tomada (as tomadas começam ~10 mm para dentro).
 - **Sem fechadura:** os berços **não usam os encaixes de fechadura** das costas do filtro, então servem para qualquer distância entre eles.
-- **Fixação, sem parafuso:** o berço fica **pendurado na viga preta do quadro**, que tem 20 mm de largura × 40 mm de altura e um vão de ~4 mm até o tampo.
-  - **Gancho em "U" invertido:** a barra de cima (2,0 mm) fica no vão e se apoia em cima da viga.
-  - **Braço de trás:** desce **20 mm** pela face de trás da viga.
+- **Fixação, sem parafuso:** o berço fica **pendurado na viga preta do quadro**, que tem 20 mm de largura × 40 mm de altura e um vão de ~5 mm até o tampo.
+  - **Gancho que gira**, numa das bordas do berço:
+    - Uma barra de **3,3 × 3,3 mm com os cantos chanfrados** (0,9 mm) passa no vão sobre a viga. O chanfro deixa a barra grossa e ainda permite girar no vão: o "diâmetro de giro" é de 3,6 mm.
+    - Um braço desce **15 mm** atrás da viga, com reforço triangular: 10 mm de espessura junto à barra, afinando até 5 mm.
   - **Encosto:** a parede de trás do berço encosta na face da frente da viga.
-  - **Encaixe por baixo:** a viga está livre por baixo e dos lados, então o berço entra por baixo.
-  - **Não sai sozinho:** empurrado até o tampo, o berço sobe só ~2 mm, e o braço continua abraçando a viga. Ele não sai ao puxar um plugue nem com uma batida; só desliza ao longo da viga.
+  - **Calço:** corre ao longo de todo o topo do berço e chega a ~0,4 mm do tampo. O berço não sobe nem balança.
+    - No lado do gancho, a quina de cima do calço tem um chanfro de 1,5 mm, para não bater no tampo durante o giro.
+  - **Não sai sozinho:** o berço não tem como subir além do calço, e o braço continua atrás da viga. Ele não sai ao puxar um plugue nem com uma batida; só desliza ao longo da viga.
 
 **Instalação:**
 
 1. Encaixe os berços **vazios**, um de cada vez, **entre as cantoneiras pretas** que prendem a viga ao tampo (nelas não há vão):
-   1. Posicione o berço **embaixo** da viga, com o "U" do gancho alinhado a ela.
-   2. Suba até a barra entrar no vão sobre a viga.
-   3. Solte: ele se apoia em cima da viga.
+   1. Segure o berço **deitado** embaixo do tampo, do lado da bandeja, com o gancho "de lado" (achatado no vão).
+   2. Deslize o gancho pelo vão por cima da viga até o braço passar do outro lado.
+   3. **Gire o berço 90° para baixo**, em volta da própria barra, com ela **apoiada na viga** (a quina da barra rola sobre a viga e levanta ~0,3 mm, o suficiente). O braço desce atrás da viga e o corpo do berço fica em pé na frente. Com o calço alto, não dá para girar com a barra levantada no meio do vão.
+   4. Solte: ele assenta em cima da viga.
+   - Deitado, o berço ocupa ~90 mm ao longo da viga: gire longe das cantoneiras e do outro berço.
 2. Ajuste a distância entre os dois berços para ~15 mm de cada ponta do filtro (eles deslizam ao longo da viga).
 3. Enfie o filtro pela ponta, deitado de lado, com as tomadas viradas para a bandeja.
-4. Para tirar o berço, tire o filtro, levante o berço ~2 mm e desça.
+4. Para tirar o berço, tire o filtro e faça o caminho inverso: levante ~1 mm, gire o berço para deitar e puxe o gancho pelo vão.
 
 O filtro fica junto da viga, com as tomadas a ~300 mm da borda de trás (~170 mm da bandeja). O fundo dele fica a ~93 mm do tampo.
 
@@ -121,8 +126,10 @@ Layout medido embaixo da mesa:
 | `TRAY_L` / `TRAY_WALL` / `TRAY_FLOOR` / `SLIDER_SEG_L` | 180 / 1,6 / 2,0 / 40 | Bandeja |
 | `STRIP_L` / `STRIP_W` / `STRIP_T` / `STRIP_CLEARANCE` | 240 / 80 / 45 / 1,5 | Filtro (medido por fora) e folga no berço |
 | `CRADLE_BAR` / `CRADLE_W` / `CRADLE_LIP` | 4 / 10 / 8 | Berço |
-| `BEAM_W` / `BEAM_H` / `BEAM_GAP` / `BEAM_Y` | 20 / 40 / 4 / 350 | Viga do quadro (medida) e posição |
-| `HOOK_T` / `HOOK_LIP` / `HOOK_CLEARANCE` | 2,0 / 20 / 0,5 | Barra do gancho, braço de trás e folga na viga |
+| `BEAM_W` / `BEAM_H` / `BEAM_GAP` / `BEAM_Y` | 20 / 40 / 5,0 / 350 | Viga do quadro e posição (vão: 5 mm medido no início, confirmado pelo 3º teste) |
+| `HOOK_T` / `HOOK_W` / `HOOK_CHAMFER` | 3,3 / 3,3 / 0,9 | Barra do gancho (diâmetro de giro de 3,6 mm) |
+| `HOOK_LIP` / `HOOK_LIP_W` / `HOOK_ARM_ROOT` | 15 / 5 / 10 | Braço atrás da viga e reforço |
+| `CALCO_REACH` / `CALCO_EDGE_CHAMFER` | 4,6 / 1,5 | Calço contínuo (altura acima da viga) e chanfro no lado do gancho |
 
 Para gerar de novo: `cad run modelos\trilho-cabos\trilho_cabos.py` e `cad model export <id> <arquivo> --tolerance 0.02`.
 
@@ -139,8 +146,8 @@ Os arquivos já estão na orientação de impressão:
 | --- | --- |
 | Material | PLA |
 | Camada | 0,2 mm |
-| Paredes | 3 (2 no trilho e na bandeja, se quiser economizar) |
-| Infill | 15% gyroid |
+| Paredes | 3 (2 no trilho e na bandeja, se quiser economizar); **4 no berço do filtro** |
+| Infill | 15% gyroid; **100% no berço do filtro**, porque o gancho tem só 3 mm de largura e precisa sair maciço |
 | Suporte | não |
 | Brim | não |
 
@@ -153,7 +160,7 @@ Os arquivos já estão na orientação de impressão:
 - **Checagens de encaixe:** giro do clipe (livre até travar e para ~10° depois), clipe e corrediça pendurados no "V" e bandeja batendo no batente.
 - **Não checado:**
   - **Resistência:** não rodei FEA. Com 100 mm de vão, o fundo de 2,0 mm flexiona pouco (bem menos de 1 mm com ~0,5 kg de cabos).
-  - **Encaixe do berço v1.3:** ainda não impresso. O vão é o mesmo da v1.2. A v1.1 não entrou porque o filtro tem 45 mm de espessura, a impressão saiu com 41 mm por dentro (desenho: 42) e os chanfros internos travavam a entrada. A largura de 80 mm coube.
+  - **Berço v1.4:** ainda não impresso completo. O gancho é igual ao do 3º teste, que deu certo. O calço contínuo, 1 mm mais alto, foi checado só no modelo: o giro fica livre para vãos de 4,9 a 5,0 mm. Se ele bater no tampo ao girar, baixe `CALCO_REACH`. O vão é o mesmo da v1.2. A v1.1 não entrou porque o filtro tem 45 mm de espessura, a impressão saiu com 41 mm por dentro (desenho: 42) e os chanfros internos travavam a entrada. A largura de 80 mm coube.
 
 ## Histórico
 
@@ -200,3 +207,22 @@ Os arquivos já estão na orientação de impressão:
   - **As duas opções encaixaram na viga.**
   - Na trava B, a ponta da barra depois do entalhe falhou na impressão: virou uma "ilha" de 2,7 × 2 mm, solta na mesa nos primeiros 4 mm de altura. Lição: não deixar ilhas pequenas no começo da peça.
   - **Escolhido: o gancho que gira.** Segundo teste, mais grosso (`teste/trilho-cabos-teste-gancho-giro-v2.3mf`): barra de 2,0 × 3,0 mm (diagonal de 3,6 mm no vão de ~4 mm) e braço de 5 × 15 mm, as medidas do berço final. Caminho de montagem checado no modelo.
+- **Berço com gancho que gira (2026-12-08):**
+  - Barra de 2,0 × 3,0 mm no vão.
+  - Braço de trás com **reforço triangular**: 10 mm de espessura junto à barra, afinando até 5 mm na ponta. O reforço fica do lado de fora, que não passa pelo vão.
+  - Sem cantos arredondados no gancho: exigiriam medida exata das quinas da viga.
+  - Imprimir com 4 paredes e 100% de infill.
+- **v1.4 (2026-12-08):** berço do filtro com **gancho que gira**, a ideia do Gabriel, validada em três testes de gancho:
+  - Barra de **3,3 × 3,3 mm com chanfros de 0,9 mm** (testada no 3º teste).
+  - Braço de 15 mm com reforço triangular (10 para 5 mm).
+  - **Calço contínuo** por todo o topo, 1 mm mais alto que no teste e na largura inteira, a pedido do Gabriel depois do 3º teste. Tem chanfro de 1,5 mm no lado do gancho para girar sem bater no tampo.
+  - O vão sobre a viga passou a valer 5 mm.
+  - A primeira exportação da v1.4 (barra de 2,2 × 3,2 mm, sem calço) foi substituída antes de ser impressa.
+  - Imprimir com 4 paredes e 100% de infill.
+  - A `v1.3` fica marcada como **inválida**: o berço dela é um "U" invertido que não entra na viga.
+- **3º teste do gancho (2026-12-08), `teste/trilho-cabos-teste-gancho-giro-v3.3mf`:** mesmo toco dos testes anteriores, recortado do berço novo:
+  - Barra de **3,3 × 3,3 mm com chanfros de 0,9 mm**: +55% de área e o mesmo "diâmetro de giro" (3,6 mm) do teste aprovado.
+  - Braço com reforço triangular.
+  - **Calço** junto à viga, a 0,4–0,6 mm do tampo. O berço completo tem outro calço na ponta da frente.
+  - Caminho de montagem checado no modelo com vão de 4,0 e 4,2 mm. A `v1.4` exportada ainda tem a barra antiga (2,2 × 3,2 mm, sem calços).
+- **3º teste do gancho: aprovado.** O Gabriel pediu o calço 1 mm mais alto, contínuo e na largura inteira (aplicado na v1.4).
