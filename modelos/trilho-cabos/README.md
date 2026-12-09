@@ -9,7 +9,7 @@ Sistema impresso para organizar os cabos embaixo da mesa:
 
 O canal é igual ao do perfil de alumínio **V-slot 2020**: abertura de 6,2 mm, abas de 1,8 mm, "V" de 45° e canal de 11 mm. Os clipes e as corrediças também servem num perfil de alumínio.
 
-![preview](v1.4/preview.png)
+![preview](v1.5/preview.png)
 
 **Ferramenta:** text-to-cad (build123d), porque são peças que encaixam, deslizam e travam, e dava para checar o giro, as folgas e a interferência no modelo. Fonte: `trilho_cabos.py`.
 
@@ -21,7 +21,8 @@ O canal é igual ao do perfil de alumínio **V-slot 2020**: abertura de 6,2 mm, 
 trilho-cabos/
 ├── trilho_cabos.py   ← fonte paramétrica (gera a versão atual)
 ├── README.md
-├── v1.4/             ← ATUAL: arquivos finais + previews (berço com gancho que gira na viga do quadro, sem parafuso)
+├── v1.5/             ← ATUAL: arquivos finais + previews (inclui a bandeja de rede para modem e nobreak)
+├── v1.4/             ← berço com gancho que gira na viga do quadro, sem parafuso
 ├── v1.3/             ← INVÁLIDA: o berço dela não entra na viga (ver Histórico)
 ├── v1.2/             ← berço para filtro de 45 mm, parafusado no tampo
 ├── v1.1/             ← bandeja de 180 mm; berço pequeno demais (filtro de 40 mm)
@@ -29,16 +30,19 @@ trilho-cabos/
 └── teste/            ← kit de teste já impresso (trilho de 20 mm com pinos, corrediça)
 ```
 
-Cada versão tem o conjunto completo: os arquivos que não mudaram foram copiados da versão anterior. Os arquivos de `teste/` saíram de uma versão anterior do script, com trilho de 20 mm e pinos de emenda. O canal é o mesmo, então as folgas aprovadas valem para a `v1.4`. A peça de corrediça de teste serve de gabarito de alinhamento nas emendas.
+Cada versão tem o conjunto completo: os arquivos que não mudaram foram copiados da versão anterior. Os arquivos de `teste/` saíram de uma versão anterior do script, com trilho de 20 mm e pinos de emenda. O canal é o mesmo, então as folgas aprovadas valem para a `v1.5`. A peça de corrediça de teste serve de gabarito de alinhamento nas emendas.
 
 ## Arquivos para imprimir
 
 | Peça | Arquivo | Qtd. | Medidas (mm) | PLA aprox. |
 | --- | --- | --- | --- | --- |
-| Segmento de trilho | `v1.4/trilho-cabos-trilhos-x4.3mf` (4 segmentos = 1 trilho de 800 mm; imprima 2×) ou `v1.4/trilho-cabos-trilho-200.stl` | 8 | 200 × 16 × 9,5 | ~23 g cada |
-| Bandeja | `v1.4/trilho-cabos-bandeja.3mf` ou `v1.4/trilho-cabos-bandeja.stl` | 1 por par de segmentos (2 no layout) | 180 × 110 × 41 | ~41 g cada |
-| Berço do filtro | `v1.4/trilho-cabos-bercos-filtro.3mf` (os 2 na mesa) ou `v1.4/trilho-cabos-berco-filtro.stl` | 2 | 87 × 93 × 10 | ~13 g cada; **4 paredes e 100% de infill** |
-| Clipe/batente | `v1.4/trilho-cabos-clipe.stl` | 2 por par de trilhos, nas pontas de cada bandeja; entre 2 bandejas vizinhas, 1 na emenda (6 no layout) | 24 × 11 × 10 | ~1,5 g |
+| Segmento de trilho | `v1.5/trilho-cabos-trilhos-x4.3mf` (4 segmentos = 1 trilho de 800 mm; imprima 2×) ou `v1.5/trilho-cabos-trilho-200.stl` | 8 | 200 × 16 × 9,5 | ~23 g cada |
+| Bandeja | `v1.5/trilho-cabos-bandeja.3mf` ou `v1.5/trilho-cabos-bandeja.stl` | 1 por par de segmentos (2 no layout) | 180 × 110 × 41 | ~41 g cada |
+| Berço do filtro | `v1.5/trilho-cabos-bercos-filtro.3mf` (os 2 na mesa) ou `v1.5/trilho-cabos-berco-filtro.stl` | 2 | 87 × 93 × 10 | ~13 g cada; **4 paredes e 100% de infill** |
+| Clipe/batente | `v1.5/trilho-cabos-clipes-x10.3mf` (10 na mesa: o layout completo) ou `v1.5/trilho-cabos-clipe.stl` | 2 por par de trilhos, nas pontas de cada bandeja; entre 2 bandejas vizinhas, 1 na emenda (6 no layout) | 24 × 11 × 10 | ~1,5 g |
+
+| Bandeja de rede (2 andares) | `v1.5/trilho-cabos-bandeja-rede.3mf` ou `.stl` | 1 | 180 × 122 × 108 | ~108 g |
+| Prateleira da bandeja de rede (opcional) | `v1.5/trilho-cabos-prateleira-rede.3mf` ou `.stl` | 0 ou 1 | 180 × 117 × 8,4 | ~27 g |
 
 **Parafusos:** de madeira, 3,5 × 16 mm de **cabeça chata**. São 16 para os trilhos (2 por segmento). Os berços não usam parafuso.
 
@@ -98,6 +102,22 @@ Layout medido embaixo da mesa:
 
 **Conjunto do layout:** 2 trilhos de 800 mm, 2 bandejas, 2 berços e 6 batentes. São **~300 g**, dos quais os trilhos são ~186 g. Para economizar, imprima só os pares onde houver bandeja.
 
+## Bandeja de rede (modem e nobreak)
+
+Para o **modem Huawei** da Ligga (160 × 110 × 40 mm, com antenas articuladas nas quinas de trás, que somam 30 mm de cada lado) e o **nobreak de modem** Marsriva (115 × 85 × 40 mm, 300 g). Ela usa os mesmos trilhos (eixos a 100 mm), as mesmas corrediças e os mesmos clipes.
+
+- **Paredes por fora dos trilhos** (118 mm úteis): em cada ponta, uma ponte com escora a 45° leva a corrediça até o trilho.
+- **Dois andares:** o fundo fica a **112 mm** do tampo. À meia altura, apoios a 45° em cada parede seguram a **prateleira opcional**, que desliza pela ponta.
+  - **Trava da prateleira:** cada apoio tem um ressalto de 1 mm, com rampas, no meio do comprimento, e a prateleira tem um rebaixo embaixo de cada borda.
+    - **Para pôr:** ela sobe 1 mm ao passar pela rampa e encaixa com um clique.
+    - **Para tirar:** levante a borda da frente ~1 mm e puxe.
+  - **Sem prateleira:** o modem fica no fundo, com bastante ar em cima.
+  - **Com prateleira:** o modem fica em cima (~22 mm de ar até o tampo, para a ventilação de cima dele) e o nobreak no fundo (5 mm de ar até a prateleira). O cabo entre os dois fica curto.
+- **Antenas para fora:** as pontas da bandeja são abertas, só com uma borda de 6 mm no fundo. As bases das antenas passam para fora e as antenas giram **para baixo**, abaixo da mesa.
+- **Cabos e LEDs:** há um vão em cima (aberto até a prateleira) e outro embaixo (laterais a 45°) em cada parede. Os cabos saem por trás e os LEDs ficam visíveis na frente.
+- **Posição no layout:** a bandeja de rede fica no par 1, o par 2 fica livre e as bandejas de cabos ficam nos pares 3 e 4. São 5 clipes por trilho (10 no total).
+- **O nobreak na bandeja de cabos normal:** cabe na planta, mas fica no limite da altura. Com 40 mm de altura, ele ficaria a ~3 mm do tampo, passando entre os trilhos (84 mm de vão) por causa das quinas arredondadas. Testar quando a bandeja de cabos estiver impressa; se raspar, use a prateleira.
+
 ## Como funciona
 
 - **Trilho:** perfil de 16 × 9,5 mm.
@@ -146,7 +166,7 @@ Os arquivos já estão na orientação de impressão:
 | --- | --- |
 | Material | PLA |
 | Camada | 0,2 mm |
-| Paredes | 3 (2 no trilho e na bandeja, se quiser economizar); **4 no berço do filtro** |
+| Paredes | 3 (2 no trilho e nas bandejas, se quiser economizar); **4 no berço do filtro** |
 | Infill | 15% gyroid; **100% no berço do filtro**, porque o gancho tem só 3 mm de largura e precisa sair maciço |
 | Suporte | não |
 | Brim | não |
@@ -226,3 +246,11 @@ Os arquivos já estão na orientação de impressão:
   - **Calço** junto à viga, a 0,4–0,6 mm do tampo. O berço completo tem outro calço na ponta da frente.
   - Caminho de montagem checado no modelo com vão de 4,0 e 4,2 mm. A `v1.4` exportada ainda tem a barra antiga (2,2 × 3,2 mm, sem calços).
 - **3º teste do gancho: aprovado.** O Gabriel pediu o calço 1 mm mais alto, contínuo e na largura inteira (aplicado na v1.4).
+- **v1.5 (2026-12-09):** **bandeja de rede de dois andares** com **prateleira opcional**, para o modem e o nobreak.
+  - Paredes por fora dos trilhos, pontes com escoras finas a 45°, apoios a 45° com a ponta achatada, vãos de cabo nos dois andares e pontas abertas para as antenas.
+  - Caminho da prateleira checado no modelo: desliza sem bater e apoia nos apoios.
+  - Avisos de ponte de 20 mm (topo do vão de baixo) e de 8,6 mm (escoras), dentro do limite das regras deste projeto.
+  - Opções descartadas: duas bandejas de rede separadas (mais material e dois pares de trilho) e aparelhos de pé (~160 mm de profundidade, com os cabos e a fibra saindo para cima).
+  - 3MF com 10 clipes para o layout completo. As outras peças foram copiadas da v1.4.
+  - **Trava da prateleira (adicionada no mesmo dia, antes de imprimir):** ressalto de 1 mm em cada apoio e rebaixo embaixo da prateleira, com 0,3 mm de folga. Os arquivos da v1.5 foram substituídos.
+    - **Checado no modelo:** encaixada, não interfere. Empurrada 2 mm sem levantar, bate no ressalto. Levantada 1 mm, desliza livre.

@@ -95,6 +95,39 @@ LATTICE_RIB = 2.4       # floor lattice: rib width between diamonds
 FLOOR_BAND = 3.0        # solid floor kept at the module ends and next to the wall chamfers
 WALL_WINDOW_MARGIN = 2.0  # solid wall kept around the diamond window in each wall panel
 TRAY_H = TRAY_BOTTOM_D - RAIL_H - SLIDER_GAP  # floor bottom to wall top (slider base)
+
+# --- network tray (modem, or its UPS): wider and deeper than the cable tray ---
+MODEM_L, MODEM_D, MODEM_H = 160.0, 110.0, 40.0  # Huawei modem body (antennas add 30 each side)
+MODEM_ANTENNA_OUT = 30.0  # antenna hinge sticks out past each end of the body
+UPS_L, UPS_D, UPS_H = 115.0, 85.0, 40.0         # modem UPS (300 g)
+NET_INNER_W = 118.0     # inside width: walls outside the rails (the modem is 110 deep)
+NET_WALL = 2.0          # wall thickness
+NET_FLOOR = 2.4         # floor thickness (300 g UPS, modem)
+NET_TOP_GAP = 22.0      # desk top to the device top: air for the top vents, under the corbels
+NET_BRIDGE_T = 2.4      # bridge from the wall top to the slider, over the device
+NET_END_LIP = 6.0       # lip across each open end so the device cannot slide out
+NET_LIP_T = 2.4         # lip thickness
+NET_DIAMOND_HALF = 12.0 # floor lattice diamonds
+NET_RIB = 2.6           # floor lattice rib width (a bit stiffer than the cable tray: 300 g UPS)
+NET_STRUT_T = 2.4       # 45 deg strut under each bridge (instead of a solid corbel: material)
+NET_BOTTOM_D = NET_TOP_GAP + MODEM_H + NET_FLOOR  # tray bottom below the desk top
+NET_H = NET_BOTTOM_D - RAIL_H - SLIDER_GAP        # floor bottom to the bridge top (slider base)
+
+# --- two-level network tray: modem on top (optional shelf), UPS on the floor ---
+NET2_AIR = 5.0          # air between the UPS top and the shelf
+SHELF_T = 2.4           # optional shelf thickness
+SHELF_LEDGE = 4.0       # 45 deg ledge along each wall that carries the shelf
+SHELF_CLEARANCE = 0.5   # shelf to wall, per side (slides in from an open end)
+SHELF_LIP = 6.0         # lip across each end of the shelf
+SHELF_BAND = 5.0        # solid shelf edge resting on the ledges
+WALL_BAND_ABOVE = 6.0   # wall kept above the shelf (the upper cable notch starts here)
+LOWER_NOTCH_TOP_W = 20.0  # lower cable notch: 45 deg sides up to a short flat top (bridge)
+SHELF_LOCK_H = 1.0      # shelf lock: ridge on each ledge (mid-length) that clicks into a groove under the shelf
+SHELF_LOCK_L = 3.0      # ridge base length along the tray (ramps on both sides)
+SHELF_LOCK_CLEARANCE = 0.3  # groove over the ridge, per side and in depth
+NET2_SHELF_TOP_D = NET_TOP_GAP + MODEM_H                 # shelf top below the desk
+NET2_BOTTOM_D = NET2_SHELF_TOP_D + SHELF_T + NET2_AIR + UPS_H + NET_FLOOR
+NET2_H = NET2_BOTTOM_D - RAIL_H - SLIDER_GAP
 TRAY_COLOR = "#3a3a3a"
 
 # --- power strip cradle (2 per strip, strip on its side, outlets toward the trays) ---
@@ -471,6 +504,176 @@ def hook_twist_body():
     return bed_chamfer(hook + arm)
 
 
+def lattice_holes(length, y_max, half, rib, floor_t, band):
+    """Diamond holes through a floor, clipped to |x| < length/2 - band and |y| < y_max."""
+    pitch = 2 * half + rib * 2 ** 0.5
+    x_lim = length / 2 - band
+    diamond = bd.Polygon((half, 0), (0, half), (-half, 0), (0, -half), align=None)
+    holes = []
+    n = int(length / pitch) + 2
+    for i in range(-2 * n, 2 * n + 1):
+        x = i * pitch / 2
+        if abs(x) - half > x_lim:
+            continue
+        y_off = 0 if i % 2 == 0 else pitch / 2
+        for j in range(-n, n + 1):
+            y = j * pitch + y_off
+            if abs(y) - half < y_max:
+                holes.append(bd.Pos(x, y, -1) * bd.extrude(diamond, amount=floor_t + 2))
+    keep = bd.Pos(0, 0, -2) * bd.Box(2 * x_lim, 2 * y_max, floor_t + 4, align=MIN)
+    return keep & bd.Compound(holes)
+
+
+def net_tray_body():
+    """Network tray in print (= use) orientation, floor on the bed. Walls stand outside
+    the rails; at each end a bridge with a 45 deg corbel under it reaches in to the slider
+    over the rail. Open ends with a low lip; cable notch in both walls."""
+    yw = NET_INNER_W / 2 + NET_WALL / 2                 # wall centre
+    yi = NET_INNER_W / 2                                # wall inner face
+    out_w = NET_INNER_W + 2 * NET_WALL
+    floor = bed_chamfer(bd.Box(TRAY_L, out_w, NET_FLOOR, align=MIN))
+    floor = floor - lattice_holes(TRAY_L, yi - FLOOR_CHAMFER - FLOOR_BAND, NET_DIAMOND_HALF, NET_RIB,
+                                  NET_FLOOR, FLOOR_BAND + NET_LIP_T)
+    parts = [floor]
+    for sy in (-1, 1):
+        parts.append(bd.Pos(0, sy * yw, 0) * bd.Box(TRAY_L, NET_WALL, NET_H, align=MIN))
+        inner = -sy
+        g = bd.Polygon((sy * yi, NET_FLOOR - 0.01), (sy * yi + inner * FLOOR_CHAMFER, NET_FLOOR - 0.01),
+                       (sy * yi, NET_FLOOR + FLOOR_CHAMFER), align=None)
+        parts.append(extrude_x(g, TRAY_L))
+    for sx in (-1, 1):  # end lips
+        parts.append(bd.Pos(sx * (TRAY_L / 2 - NET_LIP_T / 2), 0, 0) * bd.Box(NET_LIP_T, out_w, NET_FLOOR + NET_END_LIP,
+                                                                           align=MIN))
+    tray = parts[0]
+    for q in parts[1:]:
+        tray = tray + q
+    notch_l = TRAY_L - 2 * SLIDER_SEG_L
+    tray = tray - bd.Pos(0, 0, NOTCH_FLOOR_H) * bd.Box(notch_l, out_w + 2, NET_H, align=MIN)
+    # bridges (with corbels) and sliders at each end of each wall
+    seg_x = TRAY_L / 2 - SLIDER_SEG_L / 2
+    y_in = RAIL_PITCH / 2 - CORBEL_W / 2                # bridge inner end (under the slider neck)
+    drop = yi - y_in + 0.2                              # a touch steeper than 45 deg under the bridge
+    zb = NET_H - NET_BRIDGE_T                           # bridge underside
+    k = NET_STRUT_T * 2 ** 0.5                          # strut: band along the 45 deg face
+    for sy in (-1, 1):
+        face = bd.Polygon((sy * (yi + 0.01), zb - drop), (sy * y_in, zb), (sy * y_in, NET_H), (sy * (yi + 0.01), NET_H),
+                          align=None)
+        if drop > k + 1:
+            face = face - bd.Polygon((sy * (yi + 0.02), zb - drop + k), (sy * (yi + 0.02), zb + 0.01),
+                                     (sy * (y_in + k), zb + 0.01), align=None)
+        for sx in (-1, 1):
+            tray = tray + bd.Pos(sx * seg_x, 0, 0) * extrude_x(face, SLIDER_SEG_L)
+            tray = tray + bd.Pos(sx * seg_x, sy * RAIL_PITCH / 2, 0) * slider_body(SLIDER_SEG_L, NET_H)
+    # diamond window in each wall panel under a bridge (45 deg top: prints standing)
+    z0 = NET_FLOOR + FLOOR_CHAMFER + WALL_WINDOW_MARGIN
+    z1 = zb - drop - WALL_WINDOW_MARGIN
+    h = min((z1 - z0) / 2, SLIDER_SEG_L / 2 - 2 * WALL_WINDOW_MARGIN)
+    zc = (z0 + z1) / 2
+    plane = bd.Plane(origin=(0, -(out_w / 2 + 1), 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+    for x in (-seg_x, seg_x):
+        win = bd.Polygon((x + h, zc), (x, zc + h), (x - h, zc), (x, zc - h), align=None)
+        tray = tray - bd.extrude(plane * win, amount=out_w + 2, dir=(0, 1, 0))
+    return tray
+
+
+def net2_dims():
+    z_shelf_bot = NET2_BOTTOM_D - NET2_SHELF_TOP_D - SHELF_T  # in tray coordinates (floor bottom = 0)
+    z_band0 = z_shelf_bot - SHELF_LEDGE - 2.0
+    z_band1 = z_shelf_bot + SHELF_T + WALL_BAND_ABOVE
+    return z_shelf_bot, z_band0, z_band1
+
+
+def net2_tray_body():
+    """Two-level network tray (print = use orientation, floor on the bed): walls outside
+    the rails, bridges + struts to the sliders at the ends, a 45 deg ledge along each wall
+    for the optional shelf, an upper cable notch open from the top and a lower one with
+    45 deg sides, diamond windows in the wall panels, open ends with a low lip."""
+    H = NET2_H
+    yw, yi = NET_INNER_W / 2 + NET_WALL / 2, NET_INNER_W / 2
+    out_w = NET_INNER_W + 2 * NET_WALL
+    z_shelf_bot, z_band0, z_band1 = net2_dims()
+    floor = bed_chamfer(bd.Box(TRAY_L, out_w, NET_FLOOR, align=MIN))
+    floor = floor - lattice_holes(TRAY_L, yi - FLOOR_CHAMFER - FLOOR_BAND, NET_DIAMOND_HALF, NET_RIB,
+                                  NET_FLOOR, FLOOR_BAND + NET_LIP_T)
+    tray = floor
+    for sy in (-1, 1):
+        tray = tray + bd.Pos(0, sy * yw, 0) * bd.Box(TRAY_L, NET_WALL, H, align=MIN)
+        g = bd.Polygon((sy * yi, NET_FLOOR - 0.01), (sy * (yi - FLOOR_CHAMFER), NET_FLOOR - 0.01),
+                       (sy * yi, NET_FLOOR + FLOOR_CHAMFER), align=None)
+        tray = tray + extrude_x(g, TRAY_L)
+        # 45 deg ledge (a touch steeper) with a 0.8 mm flat at its tip: no knife edge
+        ledge = bd.Polygon((sy * (yi + 0.01), z_shelf_bot - 0.8 - SHELF_LEDGE - 0.2), (sy * (yi - SHELF_LEDGE), z_shelf_bot - 0.8),
+                           (sy * (yi - SHELF_LEDGE), z_shelf_bot), (sy * (yi + 0.01), z_shelf_bot), align=None)
+        tray = tray + extrude_x(ledge, TRAY_L)
+        # lock ridge on the ledge top, at mid-length: a low roof shape across the ledge
+        a = SHELF_LOCK_L / 2
+        plane_r = bd.Plane(origin=(0, sy * (yi - SHELF_LEDGE + 0.5), 0), x_dir=(-sy, 0, 0), z_dir=(0, sy, 0))  # local y = +Z on both sides
+        roof = bd.Polygon((-a, z_shelf_bot - 0.01), (a, z_shelf_bot - 0.01), (0, z_shelf_bot + SHELF_LOCK_H), align=None)
+        tray = tray + bd.extrude(plane_r * roof, amount=SHELF_LEDGE - 0.5, dir=(0, sy, 0))
+    for sx in (-1, 1):
+        tray = tray + bd.Pos(sx * (TRAY_L / 2 - NET_LIP_T / 2), 0, 0) * bd.Box(NET_LIP_T, out_w, NET_FLOOR + NET_END_LIP,
+                                                                           align=MIN)
+    notch_l = TRAY_L - 2 * SLIDER_SEG_L
+    tray = tray - bd.Pos(0, 0, z_band1) * bd.Box(notch_l, out_w + 2, H, align=MIN)      # upper notch
+    z0 = NOTCH_FLOOR_H                                                               # lower notch
+    bw = min(notch_l, LOWER_NOTCH_TOP_W + 2 * (z_band0 - z0))
+    tw = bw - 2 * (z_band0 - z0)
+    plane = bd.Plane(origin=(0, -(out_w / 2 + 1), 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+    lower = bd.Polygon((-bw / 2, z0), (bw / 2, z0), (tw / 2, z_band0), (-tw / 2, z_band0), align=None)
+    tray = tray - bd.extrude(plane * lower, amount=out_w + 2, dir=(0, 1, 0))
+    # bridges with struts and sliders at the ends
+    seg_x = TRAY_L / 2 - SLIDER_SEG_L / 2
+    y_in = RAIL_PITCH / 2 - CORBEL_W / 2
+    drop = yi - y_in + 0.2
+    zb = H - NET_BRIDGE_T
+    k = NET_STRUT_T * 2 ** 0.5
+    for sy in (-1, 1):
+        face = bd.Polygon((sy * (yi + 0.01), zb - drop), (sy * y_in, zb), (sy * y_in, H), (sy * (yi + 0.01), H),
+                          align=None)
+        if drop > k + 1:
+            face = face - bd.Polygon((sy * (yi + 0.02), zb - drop + k), (sy * (yi + 0.02), zb + 0.01),
+                                     (sy * (y_in + k), zb + 0.01), align=None)
+        for sx in (-1, 1):
+            tray = tray + bd.Pos(sx * seg_x, 0, 0) * extrude_x(face, SLIDER_SEG_L)
+            tray = tray + bd.Pos(sx * seg_x, sy * RAIL_PITCH / 2, 0) * slider_body(SLIDER_SEG_L, H)
+    # diamond windows in the wall panels under the bridges: one below the ledge, one above
+    for za, zz in ((NET_FLOOR + FLOOR_CHAMFER + WALL_WINDOW_MARGIN, z_band0 - WALL_WINDOW_MARGIN),
+                   (z_band1 + WALL_WINDOW_MARGIN, zb - drop - WALL_WINDOW_MARGIN)):
+        h = min((zz - za) / 2, SLIDER_SEG_L / 2 - 2 * WALL_WINDOW_MARGIN)
+        if h < 4:
+            continue
+        zc = (za + zz) / 2
+        for x in (-seg_x, seg_x):
+            win = bd.Polygon((x + h, zc), (x, zc + h), (x - h, zc), (x, zc - h), align=None)
+            tray = tray - bd.extrude(plane * win, amount=out_w + 2, dir=(0, 1, 0))
+    return tray
+
+
+def shelf_body():
+    """Optional shelf (print plate down, lips up): slides in from an open end of the
+    two-level tray onto its ledges; lattice floor, solid edges, a low lip at each end."""
+    w = NET_INNER_W - 2 * SHELF_CLEARANCE
+    plate = bed_chamfer(bd.Box(TRAY_L, w, SHELF_T, align=MIN))
+    plate = plate - lattice_holes(TRAY_L, w / 2 - SHELF_BAND, NET_DIAMOND_HALF, NET_RIB, SHELF_T, SHELF_BAND + NET_LIP_T)
+    for sx in (-1, 1):
+        plate = plate + bd.Pos(sx * (TRAY_L / 2 - NET_LIP_T / 2), 0, SHELF_T - 0.01) * bd.Box(
+            NET_LIP_T, w, SHELF_LIP + 0.01, align=MIN)
+    # lock grooves under both edges at mid-length (open at the edge): they drop over the ridges
+    gl = SHELF_LOCK_L + 2 * SHELF_LOCK_CLEARANCE
+    gd = SHELF_LOCK_H + SHELF_LOCK_CLEARANCE
+    for sy in (-1, 1):
+        plate = plate - bd.Pos(0, sy * (w / 2 - (SHELF_BAND + 1) / 2 + 0.5), -1) * bd.Box(gl, SHELF_BAND + 2, gd + 1,
+                                                                                      align=MIN)
+    return plate
+
+
+def net_corbel_depth_at(y):
+    """Depth below the desk of the corbel's underside at |y| (inside the tray)."""
+    yi, y_in = NET_INNER_W / 2, RAIL_PITCH / 2 - CORBEL_W / 2
+    top = RAIL_H + SLIDER_GAP + NET_BRIDGE_T            # bridge underside depth
+    return top + max(0.0, min(yi, y) - y_in)
+
+
 def head_outline():
     """Clip head plan: HEAD_HALF_L along Y, two diagonal corners rounded so it turns one
     way only (clockwise seen from the knob); the two square corners stop it a quarter turn later."""
@@ -572,6 +775,26 @@ def rails_plate():
     return bd.Compound(children=parts, label="trilho_x4")
 
 
+def clips_plate_body(n, per_row):
+    stop = clip().shape
+    gap = 6.0
+    parts = [finish(bd.Pos((i % per_row) * (KNOB_W + gap), (i // per_row) * (KNOB_L + gap), 0) * stop,
+                    f"clip_{i + 1}", CLIP_COLOR) for i in range(n)]
+    return bd.Compound(children=parts, label=f"clipes_x{n}")
+
+
+@model
+def clips_plate():
+    """Six stop clips on one bed (2 trays in neighbouring pairs: 3 per rail)."""
+    return clips_plate_body(6, 3)
+
+
+@model
+def clips_plate_10():
+    """Ten stop clips on one bed (the full layout: network tray, a free pair, two cable trays)."""
+    return clips_plate_body(10, 5)
+
+
 @model
 def cradles_plate():
     """The two power strip cradles on one bed, print orientation."""
@@ -649,6 +872,66 @@ def hook_tests_plate():
 
 
 @model
+def net_tray():
+    """Network tray (print 2: modem, UPS)."""
+    assert NET_INNER_W >= MODEM_D + 4 and MODEM_L <= TRAY_L - 2 * NET_LIP_T - 4
+    assert net_corbel_depth_at(MODEM_D / 2) + 1 <= NET_TOP_GAP, "the modem must sit under the corbels"
+    assert NET_INNER_W / 2 + NET_WALL > RAIL_PITCH / 2 + RAIL_W / 2 + 1, "walls stand outside the rails"
+    tray = net_tray_body()
+    bb = tray.bounding_box()
+    assert max(bb.size.X, bb.size.Y) <= 250 and bb.size.Z <= 250
+    return finish(tray, "net_tray", TRAY_COLOR)
+
+
+@model
+def net2_tray():
+    """Two-level network tray (modem; UPS on the floor when the shelf is in)."""
+    z_shelf_bot, z_band0, z_band1 = net2_dims()
+    assert net_corbel_depth_at(MODEM_D / 2) + 1 <= NET_TOP_GAP, "the modem must sit under the corbels"
+    assert z_band0 - NOTCH_FLOOR_H > 10, "room for the lower cable notch"
+    tray = net2_tray_body()
+    bb = tray.bounding_box()
+    assert max(bb.size.X, bb.size.Y) <= 250 and bb.size.Z <= 250
+    return finish(tray, "net2_tray", TRAY_COLOR)
+
+
+@model
+def shelf():
+    """Optional shelf for the two-level tray."""
+    return finish(shelf_body(), "shelf", PIECE_COLOR)
+
+
+@model
+def net2_assembly():
+    """The two-level network tray on a pair of rail segments, shelf in, modem on the shelf
+    (antennas turned down past the open ends), UPS on the floor. Use orientation."""
+    seg = rail_segment().shape
+    parts = [finish(bd.Pos(0, sy * RAIL_PITCH / 2, 0) * bd.Rot(180, 0, 0) * seg, f"rail_{'back' if sy > 0 else 'front'}",
+                    RAIL_COLOR) for sy in (-1, 1)]
+    z_net = -RAIL_H - SLIDER_GAP - NET2_H
+    z_shelf = z_net + net2_dims()[0]
+    parts.append(finish(bd.Pos(0, 0, z_net) * net2_tray().shape, "net2_tray", TRAY_COLOR))
+    parts.append(finish(bd.Pos(0, 0, z_shelf) * shelf().shape, "shelf", PIECE_COLOR))
+    z_dev = z_shelf + SHELF_T
+    parts.append(finish(bd.Pos(0, 0, z_dev + MODEM_H / 2) * bd.Box(MODEM_L, MODEM_D, MODEM_H), "modem", "#eeeeee",
+                        printed=False))
+    y_ant, z_hinge = MODEM_D / 2 - 8, z_dev + MODEM_H / 2
+    for sx in (-1, 1):
+        base = bd.Pos(sx * (MODEM_L / 2 + MODEM_ANTENNA_OUT / 2), y_ant, z_hinge) * bd.Box(MODEM_ANTENNA_OUT, 12, 12)
+        rod = bd.Pos(sx * (MODEM_L / 2 + MODEM_ANTENNA_OUT - 8), y_ant, z_hinge - 6) * bd.Cylinder(
+            5, 120, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MAX))
+        parts.append(finish(base + rod, f"antenna_{'r' if sx > 0 else 'l'}", "#eeeeee", printed=False))
+    parts.append(finish(bd.Pos(0, 0, z_net + NET_FLOOR + UPS_H / 2) * bd.Box(UPS_L, UPS_D, UPS_H), "ups", "#dcdcdc",
+                        printed=False))
+    stop = clip().shape
+    off = TRAY_L / 2 + STOP_GAP + KNOB_W / 2
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            parts.append(finish(bd.Pos(sx * off, sy * RAIL_PITCH / 2, -RAIL_H - KNOB_T) * stop, "stop", CLIP_COLOR))
+    return bd.Compound(children=parts, label="bandeja_rede_montada")
+
+
+@model
 def desk_layout():
     """Use orientation, desk underside at z = 0 (parts hang below): two rails of RUN_L
     (y = 0 at the back edge, front is -Y), two tray modules at the far end, stop clips."""
@@ -666,11 +949,39 @@ def desk_layout():
     # one tray centred on each of the last two segment pairs; stops at both ends of each
     # tray, one shared clip on the joint between two neighbouring trays
     stop_off = TRAY_L / 2 + STOP_GAP + KNOB_W / 2
-    centres = [RUN_L - RAIL_L / 2 - k * RAIL_L for k in range(2)]
-    for k, x in enumerate(centres):
+    cable_centres = [RUN_L - RAIL_L / 2 - k * RAIL_L for k in range(2)]
+    for k, x in enumerate(cable_centres):
         parts.append(finish(bd.Pos(x, y_mid, z_tray) * tray, f"tray_{k + 1}", TRAY_COLOR))
-    joints = [x + RAIL_L / 2 for x in centres if x + RAIL_L in centres]
-    stop_xs = [min(centres) - stop_off, max(centres) + stop_off] + joints
+    # network trays on the first two pairs: the modem, then its UPS
+    net2 = net2_tray().shape
+    z_net = -RAIL_H - SLIDER_GAP - NET2_H                  # tray floor bottom
+    z_shelf_bot = z_net + net2_dims()[0]
+    z_dev = z_shelf_bot + SHELF_T                           # modem on the shelf
+    net_centres = [RAIL_L / 2]
+    xm = net_centres[0]
+    parts.append(finish(bd.Pos(xm, y_mid, z_net) * net2, "net2_tray", TRAY_COLOR))
+    parts.append(finish(bd.Pos(xm, y_mid, z_shelf_bot) * shelf().shape, "shelf", PIECE_COLOR))
+    modem = bd.Pos(xm, y_mid, z_dev + MODEM_H / 2) * bd.Box(MODEM_L, MODEM_D, MODEM_H)
+    parts.append(finish(modem, "modem", "#eeeeee", printed=False))
+    y_ant = y_mid + MODEM_D / 2 - 8                     # antennas at the back corners
+    z_hinge = z_dev + MODEM_H / 2
+    for sx in (-1, 1):
+        x_ant = xm + sx * (MODEM_L / 2 + MODEM_ANTENNA_OUT - 8)
+        base = bd.Pos(xm + sx * (MODEM_L / 2 + MODEM_ANTENNA_OUT / 2), y_ant, z_hinge) * bd.Box(MODEM_ANTENNA_OUT, 12, 12)
+        rod = bd.Pos(x_ant, y_ant, z_hinge - 6) * bd.Cylinder(5, 120, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MAX))
+        parts.append(finish(base + rod, f"antenna_{'r' if sx > 0 else 'l'}", "#eeeeee", printed=False))
+    ups = bd.Pos(xm, y_mid, z_net + NET_FLOOR + UPS_H / 2) * bd.Box(UPS_L, UPS_D, UPS_H)
+    parts.append(finish(ups, "ups", "#f4f4f4", printed=False))
+    # stops: one at each end of each run of neighbouring trays, one shared on each joint inside a run
+    centres = sorted(cable_centres + net_centres)
+    stop_xs = []
+    for i, x in enumerate(centres):
+        if i == 0 or centres[i - 1] != x - RAIL_L:
+            stop_xs.append(x - stop_off)
+        if i + 1 < len(centres) and centres[i + 1] == x + RAIL_L:
+            stop_xs.append(x + RAIL_L / 2)
+        else:
+            stop_xs.append(x + stop_off)
     for xs in stop_xs:
         for r, yc in (("back", -BACK_RAIL_OFFSET), ("front", -BACK_RAIL_OFFSET - RAIL_PITCH)):
             parts.append(finish(bd.Pos(xs, yc, -RAIL_H - KNOB_T) * stop, f"stop_{r}_{round(xs)}", CLIP_COLOR))
@@ -741,8 +1052,14 @@ if __name__ == "__main__":
     test_assembly()
     test_kit_plate()
     tray_module()
+    net_tray()
+    net2_tray()
+    shelf()
+    net2_assembly()
     strip_cradle()
     rails_plate()
+    clips_plate()
+    clips_plate_10()
     cradles_plate()
     hook_b()
     lock_b()
