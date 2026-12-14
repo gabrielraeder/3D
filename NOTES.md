@@ -10,3 +10,5 @@ preenchimento 50
 preenchimento interno
 
 padrão - giroide
+
+https://trend2print.ai.studio/

@@ -105,11 +105,70 @@ NET_WALL = 2.0          # wall thickness
 NET_FLOOR = 2.4         # floor thickness (300 g UPS, modem)
 NET_TOP_GAP = 22.0      # desk top to the device top: air for the top vents, under the corbels
 NET_BRIDGE_T = 2.4      # bridge from the wall top to the slider, over the device
-NET_END_LIP = 6.0       # lip across each open end so the device cannot slide out
+NET_END_LIP = 6.0       # lip across each open end so the device cannot slide out (two-level tray)
+NET_END_RAMP = 0.8      # one-level tray: low ramp at each end (the modem slides in over it)
 NET_LIP_T = 2.4         # lip thickness
 NET_DIAMOND_HALF = 12.0 # floor lattice diamonds
 NET_RIB = 2.6           # floor lattice rib width (a bit stiffer than the cable tray: 300 g UPS)
 NET_STRUT_T = 2.4       # 45 deg strut under each bridge (instead of a solid corbel: material)
+BACK_SEG_L = 15.0       # back wall: short slider segments (posts) at the ends, so the back is open
+COMB_BAR_T = 2.0        # back wall grid: vertical bars, open at the top, cables drop between them
+# modem ports along its back face, x from the modem centre, estimated from a photo. The modem faces
+# the user (LEDs to the front, -Y): seen from the front, the button / power / fibre end is on the
+# right, +X (the back view shows it mirrored, on the left)
+MODEM_PORTS = {"botao": 67.0, "energia": 55.5, "usb": 42.4, "tel": 24.4,
+               "lan4": 6.4, "lan3": -11.6, "lan2": -28.0, "lan1": -46.0}
+COMB_BARS_X = ()                    # bars between port groups: removed (the lip holds the modem;
+                                    # bars at estimated port positions could hit a plug)
+FIBER_SLOT_X = (45.0, 75.0)         # slot through the back lip and floor under the power end: the
+FIBER_SLOT_DEPTH = 25.0             # fibre leaves the modem's underside there and cannot be unplugged
+NET_FRONT_WINDOW_X = (-55.0, 55.0)  # front wall window for the LEDs
+NET_BACK_OPEN_X = (-80.0, 80.0)     # back wall opening for the plugs (its -X end at 45 deg)
+# breakaway ties across the wall openings, (x at the floor band, x at the strut): printed standing,
+# the strut + slider column above each opening is otherwise free for 70-100 mm and sways; |dx| is
+# longer than the opening height, so they rise steeper than 45 deg. Cut them off (flush cutter)
+# where a plug or the view needs it.
+NET_TIES = {-1: ((55.0, 23.0), (-9.0, 23.0)), 1: ((17.0, -15.0), (-47.0, -15.0))}
+NET_TIE_W = 3.0         # tie width along X (about 1.9 mm across)
+NET_SOLID_X = (14.0, -28.0)  # solid bands across the floor (one diamond column left out): every
+                             # layer there spans the whole width when printing standing (about 76 and 118 mm up)
+NET_TIE_T = 1.6         # tie thickness (across the wall)
+
+# --- network tray in three parts (v2): a base printed floor down + two identical side rails ---
+# The one-piece tray had to print standing (180 mm tall) and was slow and shaky. Split at the
+# top of the wall openings: the base's openings become notches open at the top (no bridges),
+# and each side rail (wall top band, 45 deg strut, slider) prints upright, ~24 mm tall.
+NET3_FRONT_WINDOW_X = (-55.0, 55.0)  # front notch for the LEDs
+NET3_BACK_OPEN_X = (-75.0, 75.0)     # back notch for the plugs (button at x = 67 reachable)
+JOINT_DEPTH = 6.0       # base wall top (tongue) into the groove under the side rail
+JOINT_CLEARANCE = 0.2   # tongue to groove, per side (A1 tests: 0.2 is a snug fit)
+JOINT_TOP_GAP = 0.3     # tongue top to groove roof
+JOINT_SLEEVE_T = 1.6    # groove walls (4 lines)
+JOINT_FOOT = 4.0        # 45 deg foot on the outer groove wall: the side rail prints standing on the
+                        # two groove walls, so this widens its footprint (the inner side must stay
+                        # clear of the modem)
+JOINT_PIN_D = 2.0       # hole for a 1.75 mm filament pin (A1 test: filament pin in a 2.0 hole, snug)
+NET3_POST_OUT = 2.0     # back posts (15 mm wide, beside the plug notch) thickened outward up to the
+                        # joint: 15 x 2 mm posts failed in v1.6; the side rail's sleeve sits on this shoulder
+# corner posts to reuse a failed v1.8 tray (only its floor and the 10 mm wall band printed): each
+# post clamps the band top at a corner (pinned) and carries the tongue for a v1.9 side rail
+POST_W = 15.0           # along X, centred on JOINT_PIN_X: the same part fits all 4 corners
+POST_GRIP_Z = 5.6       # bottom of the post's groove walls (clear of the floor-to-wall chamfer)
+POST_PIN_Z = 7.6        # pin through the old band (drill 2 mm through it, the post's hole as a guide)
+# --- lower level (concept): an MDF shelf under each module that drops open like a trapdoor ---
+# Hung from "hanger clips" that replace the stop clips on the joints: the same quarter-turn clip
+# with an arm down the 20 mm gap between trays. Two printed cross bars per module rest on the
+# hangers by end pins: open-top cradles at the back (the hinge), turning latch tabs at the front.
+LOWER_TOP_D = 90.0      # MDF top below the desk: 45 mm cable trays leave ~40 mm for the UPS
+MDF_X, MDF_Y, MDF_T = 150.0, 210.0, 3.0   # the drawer MDF boards (15 x 21 cm, 3 mm)
+MDF_BACK_Y = -5.0       # MDF back edge (y = 0 is the desk back edge, front is -Y)
+HANGER_ARM_X, HANGER_ARM_Y = 8.0, 6.0     # arm section (fits the 20 mm gap between trays)
+HANGER_OFFSET = 10.0    # arm hangs from the knob end, 10 mm off the rail: clear of the modem antennas
+BAR_W, BAR_H = 10.0, 8.0                  # cross bar section under the MDF
+BAR_PIN_D = 6.0         # end pins of the cross bars
+BLOCK_X = 28.0          # hanger foot along X: a pin from each neighbouring module enters it
+JOINT_PIN_X = 82.5      # one pin at each end (+-x), inside every post: both side rails are the same part
+COMB_H = 30.0           # bar height above the floor (plugs pass between the bars)
 NET_BOTTOM_D = NET_TOP_GAP + MODEM_H + NET_FLOOR  # tray bottom below the desk top
 NET_H = NET_BOTTOM_D - RAIL_H - SLIDER_GAP        # floor bottom to the bridge top (slider base)
 
@@ -504,8 +563,12 @@ def hook_twist_body():
     return bed_chamfer(hook + arm)
 
 
-def lattice_holes(length, y_max, half, rib, floor_t, band):
-    """Diamond holes through a floor, clipped to |x| < length/2 - band and |y| < y_max."""
+def lattice_holes(length, y_max, half, rib, floor_t, band, whole_x=False, solid_x=()):
+    """Diamond holes through a floor, clipped to |x| < length/2 - band and |y| < y_max.
+    whole_x: keep only diamonds whole in X (a part printed standing on an X end would get
+    flat ceilings where a diamond is cut across X).
+    solid_x: leave out the column of diamonds nearest each of these x (a solid zigzag band
+    across the floor, every layer across it whole when printed standing)."""
     pitch = 2 * half + rib * 2 ** 0.5
     x_lim = length / 2 - band
     diamond = bd.Polygon((half, 0), (0, half), (-half, 0), (0, -half), align=None)
@@ -513,7 +576,9 @@ def lattice_holes(length, y_max, half, rib, floor_t, band):
     n = int(length / pitch) + 2
     for i in range(-2 * n, 2 * n + 1):
         x = i * pitch / 2
-        if abs(x) - half > x_lim:
+        if abs(x) - half > x_lim or (whole_x and abs(x) + half > x_lim):
+            continue
+        if any(abs(x - xs) < pitch / 4 for xs in solid_x):
             continue
         y_off = 0 if i % 2 == 0 else pitch / 2
         for j in range(-n, n + 1):
@@ -524,56 +589,206 @@ def lattice_holes(length, y_max, half, rib, floor_t, band):
     return keep & bd.Compound(holes)
 
 
-def net_tray_body():
-    """Network tray in print (= use) orientation, floor on the bed. Walls stand outside
-    the rails; at each end a bridge with a 45 deg corbel under it reaches in to the slider
-    over the rail. Open ends with a low lip; cable notch in both walls."""
-    yw = NET_INNER_W / 2 + NET_WALL / 2                 # wall centre
+def net_geom():
+    """Shared numbers of the one-level network tray (use orientation, floor at z = 0)."""
     yi = NET_INNER_W / 2                                # wall inner face
-    out_w = NET_INNER_W + 2 * NET_WALL
-    floor = bed_chamfer(bd.Box(TRAY_L, out_w, NET_FLOOR, align=MIN))
-    floor = floor - lattice_holes(TRAY_L, yi - FLOOR_CHAMFER - FLOOR_BAND, NET_DIAMOND_HALF, NET_RIB,
-                                  NET_FLOOR, FLOOR_BAND + NET_LIP_T)
-    parts = [floor]
+    y_in = RAIL_PITCH / 2 - CORBEL_W / 2                # strut top, inner edge
+    drop = yi - y_in + 0.2
+    zb = NET_H - NET_BRIDGE_T
+    return dict(L=TRAY_L, H=NET_H, yi=yi, yw=yi + NET_WALL / 2, out_w=NET_INNER_W + 2 * NET_WALL,
+                y_in=y_in, drop=drop, zb=zb, z_top=zb - drop - 2.0)
+
+
+def net_floor_walls(wall_h, **lattice):
+    """Lattice floor, both walls up to wall_h, floor-to-wall chamfers and the end ramps."""
+    g = net_geom()
+    L, yi, yw, out_w = g["L"], g["yi"], g["yw"], g["out_w"]
+    floor = bd.Box(L, out_w, NET_FLOOR, align=MIN)
+    tray = floor - lattice_holes(L, yi - FLOOR_CHAMFER - FLOOR_BAND, NET_DIAMOND_HALF, NET_RIB,
+                                 NET_FLOOR, FLOOR_BAND + NET_LIP_T, **lattice)
     for sy in (-1, 1):
-        parts.append(bd.Pos(0, sy * yw, 0) * bd.Box(TRAY_L, NET_WALL, NET_H, align=MIN))
-        inner = -sy
-        g = bd.Polygon((sy * yi, NET_FLOOR - 0.01), (sy * yi + inner * FLOOR_CHAMFER, NET_FLOOR - 0.01),
+        tray = tray + bd.Pos(0, sy * yw, 0) * bd.Box(L, NET_WALL, wall_h, align=MIN)
+        c = bd.Polygon((sy * yi, NET_FLOOR - 0.01), (sy * (yi - FLOOR_CHAMFER), NET_FLOOR - 0.01),
                        (sy * yi, NET_FLOOR + FLOOR_CHAMFER), align=None)
-        parts.append(extrude_x(g, TRAY_L))
-    for sx in (-1, 1):  # end lips
-        parts.append(bd.Pos(sx * (TRAY_L / 2 - NET_LIP_T / 2), 0, 0) * bd.Box(NET_LIP_T, out_w, NET_FLOOR + NET_END_LIP,
-                                                                           align=MIN))
-    tray = parts[0]
-    for q in parts[1:]:
-        tray = tray + q
-    notch_l = TRAY_L - 2 * SLIDER_SEG_L
-    tray = tray - bd.Pos(0, 0, NOTCH_FLOOR_H) * bd.Box(notch_l, out_w + 2, NET_H, align=MIN)
-    # bridges (with corbels) and sliders at each end of each wall
-    seg_x = TRAY_L / 2 - SLIDER_SEG_L / 2
-    y_in = RAIL_PITCH / 2 - CORBEL_W / 2                # bridge inner end (under the slider neck)
-    drop = yi - y_in + 0.2                              # a touch steeper than 45 deg under the bridge
-    zb = NET_H - NET_BRIDGE_T                           # bridge underside
-    k = NET_STRUT_T * 2 ** 0.5                          # strut: band along the 45 deg face
-    for sy in (-1, 1):
-        face = bd.Polygon((sy * (yi + 0.01), zb - drop), (sy * y_in, zb), (sy * y_in, NET_H), (sy * (yi + 0.01), NET_H),
-                          align=None)
-        if drop > k + 1:
-            face = face - bd.Polygon((sy * (yi + 0.02), zb - drop + k), (sy * (yi + 0.02), zb + 0.01),
-                                     (sy * (y_in + k), zb + 0.01), align=None)
-        for sx in (-1, 1):
-            tray = tray + bd.Pos(sx * seg_x, 0, 0) * extrude_x(face, SLIDER_SEG_L)
-            tray = tray + bd.Pos(sx * seg_x, sy * RAIL_PITCH / 2, 0) * slider_body(SLIDER_SEG_L, NET_H)
-    # diamond window in each wall panel under a bridge (45 deg top: prints standing)
-    z0 = NET_FLOOR + FLOOR_CHAMFER + WALL_WINDOW_MARGIN
-    z1 = zb - drop - WALL_WINDOW_MARGIN
-    h = min((z1 - z0) / 2, SLIDER_SEG_L / 2 - 2 * WALL_WINDOW_MARGIN)
-    zc = (z0 + z1) / 2
-    plane = bd.Plane(origin=(0, -(out_w / 2 + 1), 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
-    for x in (-seg_x, seg_x):
-        win = bd.Polygon((x + h, zc), (x, zc + h), (x - h, zc), (x, zc - h), align=None)
-        tray = tray - bd.extrude(plane * win, amount=out_w + 2, dir=(0, 1, 0))
+        tray = tray + extrude_x(c, L)
+    # end ramps: the modem slides in along X (the struts stop it from going in from the top), so
+    # the ends only have a low ramp it rides over; 45 deg sides (they print either way up)
+    r = NET_END_RAMP
+    plane_xz = bd.Plane(origin=(0, -out_w / 2, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))  # local (x, y) = (X, Z)
+    for sx in (-1, 1):
+        xe = sx * (L / 2 - NET_LIP_T)
+        ramp = bd.Polygon((xe - r - 0.05, NET_FLOOR - 0.01), (xe, NET_FLOOR + r), (xe + r + 0.05, NET_FLOOR - 0.01),
+                          align=None)  # run a touch longer than the rise: over 45 deg when printed standing
+        tray = tray + bd.extrude(plane_xz * ramp, amount=out_w, dir=(0, 1, 0))
     return tray
+
+
+def net_strut_slider(sy):
+    """Bridge with its hollow 45 deg strut from the wall to the slider, and the slider, full length."""
+    g = net_geom()
+    L, H, yi, y_in, drop, zb = g["L"], g["H"], g["yi"], g["y_in"], g["drop"], g["zb"]
+    k = NET_STRUT_T * 2 ** 0.5
+    face = bd.Polygon((sy * (yi + 0.01), zb - drop), (sy * y_in, zb), (sy * y_in, H), (sy * (yi + 0.01), H),
+                      align=None)
+    if drop > k + 1:
+        face = face - bd.Polygon((sy * (yi + 0.02), zb - drop + k), (sy * (yi + 0.02), zb + 0.01),
+                                 (sy * (y_in + k), zb + 0.01), align=None)
+    return extrude_x(face, L) + bd.Pos(0, sy * RAIL_PITCH / 2, 0) * slider_body(L, H)
+
+
+def net_fibre_slot(tray):
+    """Fibre slot through the floor at the +X end, open to that end only (the modem slides in with
+    its fibre hanging through it); the back strip (wall band, chamfer, floor band) stays whole so
+    the corner is not held by a thin bar alone. Its -X end at 45 deg in plan (a ceiling when standing)."""
+    g = net_geom()
+    L, yi = g["L"], g["yi"]
+    fx0, fx1 = FIBER_SLOT_X
+    y0 = yi - FIBER_SLOT_DEPTH
+    y1 = yi - FLOOR_CHAMFER - FLOOR_BAND
+    band = 3.0
+    xb = fx0 - band - (yi - (y0 - band))
+    frame = bd.Polygon((L / 2, y0 - band), (L / 2, yi), (xb, yi), (fx0 - band, y0 - band), align=None)
+    tray = tray + bd.extrude(frame, amount=NET_FLOOR)
+    slot = bd.Polygon((L / 2 + 1, y0), (L / 2 + 1, y1), (fx0 - (y1 - y0), y1), (fx0, y0), align=None)
+    return tray - bd.Pos(0, 0, -1) * bd.extrude(slot, amount=NET_FLOOR + NET_END_RAMP + 2)
+
+
+def wall_cut(sy, poly, extra=1.0):
+    """A cut through the wall at sy from a polygon in local (X, Z)."""
+    yw = net_geom()["yw"]
+    pl = bd.Plane(origin=(0, sy * yw - NET_WALL / 2 - extra, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+    return bd.extrude(pl * poly, amount=NET_WALL + 2 * extra, dir=(0, 1, 0))
+
+
+def net_tray_body():
+    """Network tray (one level, the modem), modelled in use orientation (floor at z = 0).
+
+    Printed STANDING on its +X end (the power / fibre end): the first version, printed floor
+    down, had thin free-standing posts carrying the struts and sliders, and failed. Here the
+    walls, the 45 deg struts with their bridges and the sliders run the full length, so the
+    tray is one stiff U; standing on end, all of them are profiles in the layer plane.
+    Openings in the walls get a 45 deg end on the -X side (their ceiling when printing).
+    Front wall (-Y): a window for the LEDs. Back wall (+Y): a long opening for the plugs.
+    Fibre slot through the floor at the +X end, open to that end."""
+    g = net_geom()
+    yw, z_top = g["yw"], g["z_top"]
+    tray = net_floor_walls(g["H"], whole_x=True, solid_x=NET_SOLID_X)
+    for sy in (-1, 1):
+        tray = tray + net_strut_slider(sy)
+    # wall openings, below the struts: square end at +X, 45 deg end at -X
+    def opening(x_lo, x_hi, z0, z1):
+        h = z1 - z0
+        return bd.Polygon((x_hi, z0), (x_hi, z1), (x_lo + h, z1), (x_lo, z0), align=None)
+    for sy, (x_lo, x_hi) in ((-1, NET_FRONT_WINDOW_X), (1, NET_BACK_OPEN_X)):
+        tray = tray - wall_cut(sy, opening(x_lo, x_hi, NOTCH_FLOOR_H, z_top))
+    for sy, ties in NET_TIES.items():
+        pl = bd.Plane(origin=(0, sy * yw - NET_TIE_T / 2, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+        for xf, xp in ties:
+            k = (xp - xf) / (z_top - NOTCH_FLOOR_H)         # dx per dz along the tie
+            za, zt = NOTCH_FLOOR_H - 1.0, z_top + 1.0        # 1 mm into the band and the wall above
+            xa, xt = xf + k * (za - NOTCH_FLOOR_H), xf + k * (zt - NOTCH_FLOOR_H)
+            w = NET_TIE_W / 2
+            tie = bd.Polygon((xa - w, za), (xa + w, za), (xt + w, zt), (xt - w, zt), align=None)
+            tray = tray + bd.extrude(pl * tie, amount=NET_TIE_T, dir=(0, 1, 0))
+    return bed_chamfer(net_fibre_slot(tray))
+
+
+def joint_pin_holes(z_pin):
+    """Teardrop holes (tip up) across both walls at +-JOINT_PIN_X, for the filament pins."""
+    r = JOINT_PIN_D / 2
+    span = NET_INNER_W + 2 * (NET_WALL + JOINT_CLEARANCE + JOINT_SLEEVE_T) + 4
+    pl = bd.Plane(origin=(0, -span / 2, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))   # local (x, y) = (X, Z)
+    return bd.Compound([bd.extrude(pl * teardrop(r, sx * JOINT_PIN_X, z_pin), amount=span, dir=(0, 1, 0))
+                        for sx in (-1, 1)])
+
+
+def net3_base_body():
+    """Three-part network tray, the base: floor and walls up to the joint, printed floor down.
+    The LED window (front) and the plug opening (back) are notches open at the top, so nothing
+    bridges; the wall left at the ends (posts) carries the tongue that goes into the side rail."""
+    g = net_geom()
+    z_top = g["z_top"]
+    wall_h = z_top + JOINT_DEPTH
+    tray = net_floor_walls(wall_h)
+    for sy, (x_lo, x_hi) in ((-1, NET3_FRONT_WINDOW_X), (1, NET3_BACK_OPEN_X)):
+        notch = bd.Polygon((x_lo, NOTCH_FLOOR_H), (x_hi, NOTCH_FLOOR_H), (x_hi, wall_h + 1), (x_lo, wall_h + 1),
+                           align=None)
+        tray = tray - wall_cut(sy, notch)
+        yo = sy * (g["yi"] + NET_WALL + NET3_POST_OUT / 2)
+        for x0, x1 in (((-g["L"] / 2, x_lo), (x_hi, g["L"] / 2)) if sy > 0 else ()):  # the narrow back posts
+            tray = tray + bd.Pos((x0 + x1) / 2, yo, 0) * bd.Box(x1 - x0, NET3_POST_OUT, z_top, align=MIN)
+    tray = net_fibre_slot(tray) - joint_pin_holes(z_top + JOINT_DEPTH / 2)
+    return bed_chamfer(tray)
+
+
+def net3_rail_body(length=TRAY_L, pins=True):
+    """Three-part network tray, one side rail (the +Y one; the front one is the same part turned
+    180 deg): wall top band, 45 deg strut and bridge, slider, and under it a sleeve with the
+    groove the base wall goes into. Modelled in tray coordinates; printed upright, groove down."""
+    g = net_geom()
+    H, yi, yw, z_top = g["H"], g["yi"], g["yw"], g["z_top"]
+    gy0 = yi - JOINT_CLEARANCE                            # groove, inner side
+    gy1 = yi + NET_WALL + JOINT_CLEARANCE                 # groove, outer side
+    groove_top = z_top + JOINT_DEPTH + JOINT_TOP_GAP
+    rail = bd.Pos(0, yw, z_top) * bd.Box(length, NET_WALL, H - z_top, align=MIN)
+    sleeve = bd.Pos(0, (gy0 + gy1) / 2, z_top) * bd.Box(length, gy1 - gy0 + 2 * JOINT_SLEEVE_T,
+                                                         groove_top - z_top + JOINT_SLEEVE_T, align=MIN)
+    yo = gy1 + JOINT_SLEEVE_T                             # outer face of the groove's outer wall
+    foot = bd.Polygon((yo - 0.01, z_top), (yo + JOINT_FOOT, z_top), (yo + JOINT_FOOT, z_top + 1.0),
+                      (yo - 0.01, z_top + JOINT_FOOT + 1.01), align=None)  # 1 mm upright edge: no knife edge
+    rail = rail + sleeve + extrude_x(foot, length) + net_strut_slider(1)
+    if length != TRAY_L:
+        rail = rail & bd.Box(length, 400, 400)
+    rail = rail - bd.Pos(0, (gy0 + gy1) / 2, z_top - 1) * bd.Box(length + 2, gy1 - gy0, groove_top - z_top + 1,
+                                                                 align=MIN)
+    if pins:
+        rail = rail - joint_pin_holes(z_top + JOINT_DEPTH / 2)
+    return rail
+
+
+def corner_post_body():
+    """Corner post for the +Y wall at +X (tray coordinates; the other corners use the same part
+    turned): groove over the old 10 mm wall band, a post up to the joint, the tongue for the side
+    rail, and the two pin holes. A constant profile along X, printed lying on its X face."""
+    g = net_geom()
+    yi, z_top = g["yi"], g["z_top"]
+    gy0, gy1 = yi - JOINT_CLEARANCE, yi + NET_WALL + JOINT_CLEARANCE
+    y_in, y_out = gy0 - JOINT_SLEEVE_T, yi + NET_WALL + NET3_POST_OUT
+    roof = NOTCH_FLOOR_H + JOINT_TOP_GAP
+    prof = (bd.Polygon((y_in, POST_GRIP_Z), (y_out, POST_GRIP_Z), (y_out, z_top), (yi + NET_WALL, z_top),
+                       (yi + NET_WALL, z_top + JOINT_DEPTH), (yi, z_top + JOINT_DEPTH), (yi, roof + JOINT_SLEEVE_T),
+                       (y_in, roof + JOINT_SLEEVE_T), align=None)
+            - bd.Polygon((gy0, POST_GRIP_Z - 1), (gy1, POST_GRIP_Z - 1), (gy1, roof), (gy0, roof), align=None))
+    post = extrude_x(prof, POST_W, x0=JOINT_PIN_X - POST_W / 2)
+    # pin holes along Y, teardrop tip towards +X (up when the post lies on its -X face)
+    pl = bd.Plane(origin=(0, y_in - 1, 0), x_dir=(0, 0, 1), z_dir=(0, 1, 0))   # local (x, y) = (Z, X)
+    r = JOINT_PIN_D / 2
+    for z in (POST_PIN_Z, z_top + JOINT_DEPTH / 2):
+        post = post - bd.extrude(pl * teardrop(r, z, JOINT_PIN_X), amount=y_out - y_in + 2, dir=(0, 1, 0))
+    return post
+
+
+def old_base_body():
+    """What is left of the failed v1.8 tray, cut down to its wall band (for the fit checks)."""
+    return net_fibre_slot(net_floor_walls(NOTCH_FLOOR_H, whole_x=True, solid_x=NET_SOLID_X))
+
+
+def corner_posts(z0=0.0):
+    """The 4 corner posts in place: the part, turned 180 deg for the front wall, slid to each end."""
+    p = corner_post_body()
+    out = []
+    for sy in (1, -1):
+        for sx in (1, -1):
+            q = p if sy > 0 else bd.Rot(0, 0, 180) * p             # front: x -> -x, y -> -y
+            dx = sx * JOINT_PIN_X - sy * JOINT_PIN_X                 # slide along X to the corner
+            out.append(bd.Pos(dx, 0, z0) * q)
+    return out
+
+
+def comb_bar_xs():
+    """x of the back grid bars, inside the back opening."""
+    back_open = TRAY_L - 2 * BACK_SEG_L
+    return [x for x in COMB_BARS_X if abs(x) + COMB_BAR_T / 2 < back_open / 2]
 
 
 def net2_dims():
@@ -902,6 +1117,200 @@ def shelf():
 
 
 @model
+def net_tray_print():
+    """The network tray as printed: standing on its +X (power / fibre) end."""
+    t = net_tray().shape
+    t = bd.Rot(0, 90, 0) * t
+    bb = t.bounding_box()
+    return finish(bd.Pos(-(bb.min.X + bb.max.X) / 2, -(bb.min.Y + bb.max.Y) / 2, -bb.min.Z) * t, "net_tray_print",
+                  TRAY_COLOR)
+
+
+@model
+def net_assembly():
+    """One-level network tray on a pair of rail segments with the modem (ports at the back,
+    against the grid), its antennas turned down past the open ends and example plugs
+    leaving between the grid bars. Use orientation. Port positions are placeholders."""
+    seg = rail_segment().shape
+    parts = [finish(bd.Pos(0, sy * RAIL_PITCH / 2, 0) * bd.Rot(180, 0, 0) * seg, f"rail_{'back' if sy > 0 else 'front'}",
+                    RAIL_COLOR) for sy in (-1, 1)]
+    z_net = -RAIL_H - SLIDER_GAP - NET_H
+    parts.append(finish(bd.Pos(0, 0, z_net) * net_tray().shape, "net_tray", TRAY_COLOR))
+    parts += net_devices(z_net)
+    return bd.Compound(children=parts, label="bandeja_rede_1_andar")
+
+
+def net_devices(z_net):
+    """Modem, antennas, plugs, fibre and the 4 stop clips for a one-level network tray whose floor
+    bottom is at z_net (rails at z = 0, use orientation)."""
+    parts = []
+    z_dev = z_net + NET_FLOOR
+    y_back = NET_INNER_W / 2 - FLOOR_CHAMFER - 0.5       # modem back face, just clear of the floor chamfer
+    ym = y_back - MODEM_D / 2
+    parts.append(finish(bd.Pos(0, ym, z_dev + MODEM_H / 2) * bd.Box(MODEM_L, MODEM_D, MODEM_H), "modem", "#eeeeee",
+                        printed=False))
+    y_ant, z_hinge = y_back - 8, z_dev + MODEM_H / 2
+    for sx in (-1, 1):
+        base = bd.Pos(sx * (MODEM_L / 2 + MODEM_ANTENNA_OUT / 2), y_ant, z_hinge) * bd.Box(MODEM_ANTENNA_OUT, 12, 12)
+        rod = bd.Pos(sx * (MODEM_L / 2 + MODEM_ANTENNA_OUT - 8), y_ant, z_hinge - 6) * bd.Cylinder(
+            5, 120, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MAX))
+        parts.append(finish(base + rod, f"antenna_{'r' if sx > 0 else 'l'}", "#eeeeee", printed=False))
+    plug_size = {"energia": (10, 10), "usb": (12, 5), "tel": (10, 9), "lan4": (14, 12), "lan3": (14, 12),
+                 "lan2": (14, 12), "lan1": (14, 12)}
+    for name, (w, h) in plug_size.items():  # plugs, 35 mm out of the port, at the estimated port positions
+        plug = bd.Pos(MODEM_PORTS[name], y_back + 17.5, z_dev + MODEM_H / 2) * bd.Box(w, 35, h)
+        parts.append(finish(plug, f"plug_{name}", "#3a6fb0", printed=False))
+    fibre = bd.Pos(MODEM_PORTS["energia"], y_back - 8, z_dev) * bd.Cylinder(
+        2.5, 70, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MAX))
+    parts.append(finish(fibre, "fibra", "#e0c000", printed=False))
+    stop = clip().shape
+    off = TRAY_L / 2 + STOP_GAP + KNOB_W / 2
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            parts.append(finish(bd.Pos(sx * off, sy * RAIL_PITCH / 2, -RAIL_H - KNOB_T) * stop, "stop", CLIP_COLOR))
+    return parts
+
+
+def rail_on_bed(r):
+    """Centre a side rail (tray coordinates) on the bed, groove down. Only the foot's outer bottom
+    edge gets the elephant-foot chamfer: on the 1.6 mm groove walls it would leave a 0.6 mm first layer."""
+    bb = r.bounding_box()
+    r = bd.Pos(-(bb.min.X + bb.max.X) / 2, -(bb.min.Y + bb.max.Y) / 2, -bb.min.Z) * r
+    y_out = r.bounding_box().max.Y
+    edges = [e for e in r.edges() if abs(e.center().Z) < 1e-6 and e.center().Y > y_out - 0.01]
+    return bd.chamfer(edges, BED_CHAMFER)
+
+
+def net3_rail_on_bed(length=TRAY_L, pins=True):
+    """A side rail as printed: groove on the bed, slider up, centred."""
+    return rail_on_bed(net3_rail_body(length, pins))
+
+
+@model
+def net3_base():
+    """Three-part network tray: the base (print floor down)."""
+    base = net3_base_body()
+    bb = base.bounding_box()
+    assert max(bb.size.X, bb.size.Y) <= 250 and bb.size.Z <= 250
+    return finish(base, "net3_base", TRAY_COLOR)
+
+
+@model
+def net3_rail():
+    """Three-part network tray: a side rail as printed (make 2)."""
+    return finish(net3_rail_on_bed(), "net3_rail", TRAY_COLOR)
+
+
+@model
+def net3_plate():
+    """The three parts on one plate: base in the middle, a side rail on each side."""
+    base = net3_base().shape
+    rail = net3_rail().shape
+    w = base.bounding_box().size.Y / 2 + rail.bounding_box().size.Y / 2 + 6
+    parts = [finish(base, "net3_base", TRAY_COLOR)]
+    for i, sy in enumerate((-1, 1)):
+        parts.append(finish(bd.Pos(0, sy * w, 0) * rail, f"net3_rail_{i + 1}", TRAY_COLOR))
+    return bd.Compound(children=parts, label="net3_plate")
+
+
+@model
+def net3_rails_plate():
+    """The two side rails on one plate (printed apart from the base)."""
+    rail = net3_rail().shape
+    w = rail.bounding_box().size.Y / 2 + 8
+    return bd.Compound(children=[finish(bd.Pos(0, sy * w, 0) * rail, f"net3_rail_{i + 1}", TRAY_COLOR)
+                                 for i, sy in enumerate((-1, 1))], label="net3_rails_plate")
+
+
+def net3_tray_parts(z0=0.0):
+    """Base and both side rails in use position, floor bottom at z0."""
+    g = net_geom()
+    rail = net3_rail_body()
+    return [finish(bd.Pos(0, 0, z0) * net3_base_body(), "net3_base", TRAY_COLOR),
+            finish(bd.Pos(0, 0, z0) * rail, "net3_rail_back", "#4a4a4a"),
+            finish(bd.Pos(0, 0, z0) * bd.Rot(0, 0, 180) * rail, "net3_rail_front", "#4a4a4a")]
+
+
+@model
+def net3_tray():
+    """The three-part network tray assembled (use orientation)."""
+    return bd.Compound(children=net3_tray_parts(), label="net3_tray")
+
+
+@model
+def net3_assembly():
+    """The three-part network tray on a pair of rail segments with the modem, antennas, plugs,
+    fibre and stops (use orientation)."""
+    seg = rail_segment().shape
+    parts = [finish(bd.Pos(0, sy * RAIL_PITCH / 2, 0) * bd.Rot(180, 0, 0) * seg, f"rail_{'back' if sy > 0 else 'front'}",
+                    RAIL_COLOR) for sy in (-1, 1)]
+    z_net = -RAIL_H - SLIDER_GAP - NET_H
+    parts += net3_tray_parts(z_net)
+    parts += net_devices(z_net)
+    return bd.Compound(children=parts, label="bandeja_rede_3_pecas")
+
+
+@model
+def corner_post():
+    """One corner post as printed: lying on its -X face (make 4)."""
+    p = bd.Rot(0, -90, 0) * corner_post_body()                    # +X up
+    bb = p.bounding_box()
+    return finish(bed_chamfer(bd.Pos(-(bb.min.X + bb.max.X) / 2, -(bb.min.Y + bb.max.Y) / 2, -bb.min.Z) * p),
+                  "corner_post", TRAY_COLOR)
+
+
+@model
+def corner_posts_plate():
+    """The 4 corner posts on one plate."""
+    p = corner_post().shape
+    sy = p.bounding_box().size.Y + 6
+    return bd.Compound(children=[finish(bd.Pos(0, (i - 1.5) * sy, 0) * p, f"corner_post_{i + 1}", TRAY_COLOR)
+                                 for i in range(4)], label="corner_posts_plate")
+
+
+@model
+def reuse_assembly():
+    """The failed v1.8 tray cut to its wall band, 4 corner posts and the two v1.9 side rails, on the
+    rails with the modem (use orientation)."""
+    seg = rail_segment().shape
+    parts = [finish(bd.Pos(0, sy * RAIL_PITCH / 2, 0) * bd.Rot(180, 0, 0) * seg, f"rail_{'back' if sy > 0 else 'front'}",
+                    RAIL_COLOR) for sy in (-1, 1)]
+    z = -RAIL_H - SLIDER_GAP - NET_H
+    parts.append(finish(bd.Pos(0, 0, z) * old_base_body(), "old_base", "#2a2a2a"))
+    parts += [finish(p, f"corner_post_{i + 1}", "#c8553d") for i, p in enumerate(corner_posts(z))]
+    rail = net3_rail_body()
+    parts += [finish(bd.Pos(0, 0, z) * rail, "net3_rail_back", "#4a4a4a"),
+              finish(bd.Pos(0, 0, z) * bd.Rot(0, 0, 180) * rail, "net3_rail_front", "#4a4a4a")]
+    parts += net_devices(z)
+    return bd.Compound(children=parts, label="reaproveitar_v18")
+
+
+@model
+def net3_joint_test():
+    """Joint test: a 40 mm piece of base wall (a short post with the tongue and pin hole, on a strip
+    of floor) and a 40 mm piece of side rail (groove, pin hole, slider), side by side as printed."""
+    g = net_geom()
+    yi, yw, z_top = g["yi"], g["yw"], g["z_top"]
+    n, below = 40.0, 8.0                                  # length; wall kept below the joint
+    z_j = NET_FLOOR + below                               # joint plane in the test post
+    post = bd.Pos(0, yw, 0) * bd.Box(n, NET_WALL, z_j + JOINT_DEPTH, align=MIN)
+    post = post + bd.Pos(0, yi - 6, 0) * bd.Box(n, 12, NET_FLOOR, align=MIN)
+    c = bd.Polygon((yi, NET_FLOOR - 0.01), (yi - FLOOR_CHAMFER, NET_FLOOR - 0.01), (yi, NET_FLOOR + FLOOR_CHAMFER),
+                   align=None)
+    post = post + extrude_x(c, n)
+    r = JOINT_PIN_D / 2
+    pl = bd.Plane(origin=(0, yi - 5, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))   # local (x, y) = (X, Z)
+    post = post - bd.extrude(pl * teardrop(r, 0, z_j + JOINT_DEPTH / 2), amount=NET_WALL + 10, dir=(0, 1, 0))
+    post = bed_chamfer(bd.Pos(0, -(yi - 6), 0) * post)
+    rail = net3_rail_body(n, pins=False)
+    rail = rail - bd.extrude(pl * teardrop(r, 0, z_top + JOINT_DEPTH / 2), amount=NET_WALL + 10, dir=(0, 1, 0))
+    rail = rail_on_bed(rail)
+    return bd.Compound(children=[finish(bd.Pos(0, -12, 0) * post, "teste_base", TRAY_COLOR),
+                                 finish(bd.Pos(0, 16, 0) * rail, "teste_longarina", TRAY_COLOR)],
+                       label="net3_joint_test")
+
+
+@model
 def net2_assembly():
     """The two-level network tray on a pair of rail segments, shelf in, modem on the shelf
     (antennas turned down past the open ends), UPS on the floor. Use orientation."""
@@ -946,32 +1355,36 @@ def desk_layout():
             parts.append(finish(bd.Pos(x, yc, 0) * bd.Rot(180, 0, 0) * seg, f"rail_{r}_{i + 1}", RAIL_COLOR))
     y_mid = -BACK_RAIL_OFFSET - RAIL_PITCH / 2
     z_tray = -RAIL_H - SLIDER_GAP - TRAY_H
-    # one tray centred on each of the last two segment pairs; stops at both ends of each
-    # tray, one shared clip on the joint between two neighbouring trays
+    # one tray centred on each segment pair; stops at both ends of each run of trays,
+    # one shared clip on the joint between two neighbouring trays
     stop_off = TRAY_L / 2 + STOP_GAP + KNOB_W / 2
-    cable_centres = [RUN_L - RAIL_L / 2 - k * RAIL_L for k in range(2)]
+    # pair 1: the network tray with the modem; pairs 2-4: cable trays, the UPS in pair 2
+    cable_centres = [RAIL_L * (k + 1.5) for k in range(3)]
     for k, x in enumerate(cable_centres):
         parts.append(finish(bd.Pos(x, y_mid, z_tray) * tray, f"tray_{k + 1}", TRAY_COLOR))
-    # network trays on the first two pairs: the modem, then its UPS
-    net2 = net2_tray().shape
-    z_net = -RAIL_H - SLIDER_GAP - NET2_H                  # tray floor bottom
-    z_shelf_bot = z_net + net2_dims()[0]
-    z_dev = z_shelf_bot + SHELF_T                           # modem on the shelf
+    ups = bd.Box(UPS_L, UPS_D, UPS_H)
+    ups = bd.fillet(ups.edges().filter_by(bd.Axis.X), 6.0)  # the UPS has rounded edges
+    ups = bd.Pos(cable_centres[0], y_mid, z_tray + TRAY_FLOOR + UPS_H / 2) * ups
+    parts.append(finish(ups, "ups", "#f4f4f4", printed=False))
+    z_net = -RAIL_H - SLIDER_GAP - NET_H                   # tray floor bottom
+    z_dev = z_net + NET_FLOOR
     net_centres = [RAIL_L / 2]
     xm = net_centres[0]
-    parts.append(finish(bd.Pos(xm, y_mid, z_net) * net2, "net2_tray", TRAY_COLOR))
-    parts.append(finish(bd.Pos(xm, y_mid, z_shelf_bot) * shelf().shape, "shelf", PIECE_COLOR))
-    modem = bd.Pos(xm, y_mid, z_dev + MODEM_H / 2) * bd.Box(MODEM_L, MODEM_D, MODEM_H)
+    for part in net3_tray_parts():                          # the three-part network tray (v1.9)
+        parts.append(finish(bd.Pos(xm, y_mid, z_net) * part, part.label, part.color))
+    y_back = y_mid + NET_INNER_W / 2 - FLOOR_CHAMFER - 0.5  # modem back face, against the open back
+    modem = bd.Pos(xm, y_back - MODEM_D / 2, z_dev + MODEM_H / 2) * bd.Box(MODEM_L, MODEM_D, MODEM_H)
     parts.append(finish(modem, "modem", "#eeeeee", printed=False))
-    y_ant = y_mid + MODEM_D / 2 - 8                     # antennas at the back corners
+    y_ant = y_back - 8                                      # antennas at the back corners
     z_hinge = z_dev + MODEM_H / 2
     for sx in (-1, 1):
         x_ant = xm + sx * (MODEM_L / 2 + MODEM_ANTENNA_OUT - 8)
         base = bd.Pos(xm + sx * (MODEM_L / 2 + MODEM_ANTENNA_OUT / 2), y_ant, z_hinge) * bd.Box(MODEM_ANTENNA_OUT, 12, 12)
         rod = bd.Pos(x_ant, y_ant, z_hinge - 6) * bd.Cylinder(5, 120, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MAX))
         parts.append(finish(base + rod, f"antenna_{'r' if sx > 0 else 'l'}", "#eeeeee", printed=False))
-    ups = bd.Pos(xm, y_mid, z_net + NET_FLOOR + UPS_H / 2) * bd.Box(UPS_L, UPS_D, UPS_H)
-    parts.append(finish(ups, "ups", "#f4f4f4", printed=False))
+    fibre = bd.Pos(xm + MODEM_PORTS["energia"], y_back - 8, z_dev) * bd.Cylinder(
+        2.5, 70, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MAX))
+    parts.append(finish(fibre, "fibra", "#e0c000", printed=False))
     # stops: one at each end of each run of neighbouring trays, one shared on each joint inside a run
     centres = sorted(cable_centres + net_centres)
     stop_xs = []
@@ -1005,6 +1418,88 @@ def desk_layout():
         placed = to_use.location * cradle
         parts.append(finish(placed, f"cradle_{i + 1}", CRADLE_COLOR))
     return bd.Compound(children=parts, label="trilho_mesa")
+
+
+def lower_z():
+    """z of the lower level (desk underside at z = 0): MDF top, bar centre (pins), foot bottom."""
+    z_mdf_top = -LOWER_TOP_D
+    z_pin = z_mdf_top - MDF_T - BAR_H / 2
+    return z_mdf_top, z_pin, z_pin - BAR_PIN_D / 2 - 4.0
+
+
+def hanger_body(back=True):
+    """Hanger clip at x = 0 on a rail at y = 0 (desk coordinates): the stop clip, an arm from the
+    knob end down the gap between trays, and a foot whose open-top slot takes the cross bar pins
+    from both sides. The front one has no slot floor: the pins sit on turning latch tabs."""
+    _, z_pin, z_foot = lower_z()
+    sy = 1 if back else -1                                  # back hangers lean back, front ones forward
+    ya = sy * (KNOB_L / 2 - HANGER_ARM_Y / 2)               # arm at the knob end
+    yb = sy * HANGER_OFFSET * 0 + ya                        # bar line = arm line
+    clip_part = bd.Pos(0, 0, -RAIL_H - KNOB_T) * clip().shape
+    z_knob = -RAIL_H - KNOB_T
+    arm = bd.Pos(0, ya, z_foot) * bd.Box(HANGER_ARM_X, HANGER_ARM_Y, z_knob - z_foot + 0.01, align=MIN)
+    foot = bd.Pos(0, yb, z_foot) * bd.Box(BLOCK_X, BAR_W, z_pin + BAR_PIN_D / 2 + 2 - z_foot, align=MIN)
+    slot_floor = z_pin - BAR_PIN_D / 2 if back else z_foot - 1
+    slot = bd.Pos(0, yb, slot_floor) * bd.Box(BLOCK_X + 2, BAR_PIN_D + 0.6, 50, align=MIN)
+    keep_arm = bd.Pos(0, ya, z_foot) * bd.Box(HANGER_ARM_X, HANGER_ARM_Y, 60, align=MIN) if back else None
+    foot = foot - slot
+    h = clip_part + arm + foot
+    return h, yb
+
+
+def cross_bar(x0, x1, y, with_pins=True):
+    """Cross bar under the MDF between hangers at x0 and x1, end pins into their feet."""
+    _, z_pin, _ = lower_z()
+    inner = HANGER_ARM_X / 2 + 0.5
+    body = bd.Pos((x0 + x1) / 2, y, z_pin) * bd.Box(x1 - x0 - BLOCK_X - 1, BAR_W, BAR_H)
+    for xe, sx in ((x0, 1), (x1, -1)):
+        a, b = xe + sx * inner, xe + sx * (BLOCK_X / 2 + 0.6)
+        pin = bd.Pos((a + b) / 2, y, z_pin) * bd.Rot(0, 90, 0) * bd.Cylinder(BAR_PIN_D / 2, abs(b - a))
+        body = body + pin
+    return body
+
+
+@model
+def lower_level_concept():
+    """Concept: the desk layout with an MDF trapdoor shelf under each module (the 4th one open),
+    hanger clips instead of the stop clips, the UPS moved from tray 2 to the shelf under it."""
+    base = desk_layout().shape
+    parts = [c for c in base.children if not (c.label.startswith("stop_") or c.label == "ups")]
+    z_mdf_top, z_pin, z_foot = lower_z()
+    joints = [4.0, 200.0, 400.0, 600.0, 796.0]
+    rails_y = {"back": -BACK_RAIL_OFFSET, "front": -BACK_RAIL_OFFSET - RAIL_PITCH}
+    bar_y = {}
+    for r, yc in rails_y.items():
+        hb, yb = hanger_body(back=(r == "back"))
+        bar_y[r] = yc + yb
+        for xj in joints:
+            parts.append(finish(bd.Pos(xj, yc, 0) * hb, f"hanger_{r}_{round(xj)}", CLIP_COLOR))
+    tab = bd.Box(BLOCK_X / 2 - HANGER_ARM_X / 2 - 1.5, BAR_PIN_D, 3, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MAX))
+    for i in range(4):
+        x0, x1 = joints[i], joints[i + 1]
+        xc = (x0 + x1) / 2
+        back = cross_bar(x0, x1, bar_y["back"])
+        front = cross_bar(x0, x1, bar_y["front"])
+        mdf = bd.Pos(xc, MDF_BACK_Y - MDF_Y / 2, z_mdf_top - MDF_T / 2) * bd.Box(MDF_X, MDF_Y, MDF_T)
+        if i == 0:                                          # notch for the modem fibre, which hangs down here
+            xf = RAIL_L / 2 + MODEM_PORTS["energia"]
+            mdf = mdf - bd.Pos(xf, MDF_BACK_Y, z_mdf_top - MDF_T / 2) * bd.Box(16, 2 * 45, MDF_T + 2)
+        door = [(mdf, f"mdf_{i + 1}", "#b8956a", False), (front, f"bar_front_{i + 1}", "#4a4a4a", True),
+                (back, f"bar_back_{i + 1}", "#4a4a4a", True)]
+        if i == 3:                                          # the last one shown open (dropped 80 deg)
+            pivot = bd.Location((0, bar_y["back"], z_pin))
+            turn = pivot * bd.Location((0, 0, 0), (1, 0, 0), 80) * pivot.inverse()
+            door = [(turn * shp, lab, col, pr) for shp, lab, col, pr in door]
+        parts += [finish(shp, lab, col, printed=pr) for shp, lab, col, pr in door]
+        for xe, sx in ((x0, 1), (x1, -1)):                  # latch tabs under the front pins
+            t = bd.Pos(xe + sx * (HANGER_ARM_X / 2 + 0.5), bar_y["front"], z_pin - BAR_PIN_D / 2)
+            t = t * (tab if sx > 0 else bd.Rot(0, 0, 180) * tab)
+            parts.append(finish(t, f"latch_{i + 1}_{'l' if sx > 0 else 'r'}", "#e0a020"))
+    ups = bd.Box(UPS_L, UPS_D, UPS_H)
+    ups = bd.fillet(ups.edges().filter_by(bd.Axis.X), 6.0)
+    y_mid = -BACK_RAIL_OFFSET - RAIL_PITCH / 2
+    parts.append(finish(bd.Pos(300, y_mid, z_mdf_top + UPS_H / 2) * ups, "ups", "#f4f4f4", printed=False))
+    return bd.Compound(children=parts, label="andar_inferior_conceito")
 
 
 @model
@@ -1053,8 +1548,20 @@ if __name__ == "__main__":
     test_kit_plate()
     tray_module()
     net_tray()
+    net_tray_print()
     net2_tray()
     shelf()
+    net_assembly()
+    net3_base()
+    net3_rail()
+    net3_plate()
+    net3_rails_plate()
+    net3_tray()
+    net3_assembly()
+    net3_joint_test()
+    corner_post()
+    corner_posts_plate()
+    reuse_assembly()
     net2_assembly()
     strip_cradle()
     rails_plate()
@@ -1069,3 +1576,4 @@ if __name__ == "__main__":
     hook_twist_final_test()
     hook_twist_v3_test()
     desk_layout()
+    lower_level_concept()

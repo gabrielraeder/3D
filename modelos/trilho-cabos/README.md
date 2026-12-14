@@ -9,7 +9,7 @@ Sistema impresso para organizar os cabos embaixo da mesa:
 
 O canal é igual ao do perfil de alumínio **V-slot 2020**: abertura de 6,2 mm, abas de 1,8 mm, "V" de 45° e canal de 11 mm. Os clipes e as corrediças também servem num perfil de alumínio.
 
-![preview](v1.5/preview.png)
+![preview](v1.9/preview.png)
 
 **Ferramenta:** text-to-cad (build123d), porque são peças que encaixam, deslizam e travam, e dava para checar o giro, as folgas e a interferência no modelo. Fonte: `trilho_cabos.py`.
 
@@ -21,28 +21,21 @@ O canal é igual ao do perfil de alumínio **V-slot 2020**: abertura de 6,2 mm, 
 trilho-cabos/
 ├── trilho_cabos.py   ← fonte paramétrica (gera a versão atual)
 ├── README.md
-├── v1.5/             ← ATUAL: arquivos finais + previews (inclui a bandeja de rede para modem e nobreak)
-├── v1.4/             ← berço com gancho que gira na viga do quadro, sem parafuso
-├── v1.3/             ← INVÁLIDA: o berço dela não entra na viga (ver Histórico)
-├── v1.2/             ← berço para filtro de 45 mm, parafusado no tampo
-├── v1.1/             ← bandeja de 180 mm; berço pequeno demais (filtro de 40 mm)
-├── v1/               ← versão anterior (bandeja de 200 mm, sem espaço para batente num par de trilhos)
+├── v1.9/             ← ATUAL: arquivos finais + previews (bandeja do modem em 3 peças)
 └── teste/            ← kit de teste já impresso (trilho de 20 mm com pinos, corrediça)
 ```
 
-Cada versão tem o conjunto completo: os arquivos que não mudaram foram copiados da versão anterior. Os arquivos de `teste/` saíram de uma versão anterior do script, com trilho de 20 mm e pinos de emenda. O canal é o mesmo, então as folgas aprovadas valem para a `v1.5`. A peça de corrediça de teste serve de gabarito de alinhamento nas emendas.
+A `v1.9` tem o conjunto completo. As versões antigas (v1 a v1.8) foram apagadas em 2026-12-11; as de v1 a v1.5 continuam no histórico do git. Os arquivos de `teste/` saíram de uma versão anterior do script, com trilho de 20 mm e pinos de emenda. O canal é o mesmo, então as folgas aprovadas valem para a `v1.9`. A peça de corrediça de teste serve de gabarito de alinhamento nas emendas.
 
 ## Arquivos para imprimir
 
 | Peça | Arquivo | Qtd. | Medidas (mm) | PLA aprox. |
 | --- | --- | --- | --- | --- |
-| Segmento de trilho | `v1.5/trilho-cabos-trilhos-x4.3mf` (4 segmentos = 1 trilho de 800 mm; imprima 2×) ou `v1.5/trilho-cabos-trilho-200.stl` | 8 | 200 × 16 × 9,5 | ~23 g cada |
-| Bandeja | `v1.5/trilho-cabos-bandeja.3mf` ou `v1.5/trilho-cabos-bandeja.stl` | 1 por par de segmentos (2 no layout) | 180 × 110 × 41 | ~41 g cada |
-| Berço do filtro | `v1.5/trilho-cabos-bercos-filtro.3mf` (os 2 na mesa) ou `v1.5/trilho-cabos-berco-filtro.stl` | 2 | 87 × 93 × 10 | ~13 g cada; **4 paredes e 100% de infill** |
-| Clipe/batente | `v1.5/trilho-cabos-clipes-x10.3mf` (10 na mesa: o layout completo) ou `v1.5/trilho-cabos-clipe.stl` | 2 por par de trilhos, nas pontas de cada bandeja; entre 2 bandejas vizinhas, 1 na emenda (6 no layout) | 24 × 11 × 10 | ~1,5 g |
-
-| Bandeja de rede (2 andares) | `v1.5/trilho-cabos-bandeja-rede.3mf` ou `.stl` | 1 | 180 × 122 × 108 | ~108 g |
-| Prateleira da bandeja de rede (opcional) | `v1.5/trilho-cabos-prateleira-rede.3mf` ou `.stl` | 0 ou 1 | 180 × 117 × 8,4 | ~27 g |
+| Segmento de trilho | `v1.9/trilho-cabos-trilhos-x4.3mf` (4 segmentos = 1 trilho de 800 mm; imprima 2×) ou `v1.9/trilho-cabos-trilho-200.stl` | 8 | 200 × 16 × 9,5 | ~23 g cada |
+| Bandeja | `v1.9/trilho-cabos-bandeja.3mf` ou `v1.9/trilho-cabos-bandeja.stl` | 1 por par de segmentos (2 no layout) | 180 × 110 × 41 | ~41 g cada |
+| Berço do filtro | `v1.9/trilho-cabos-bercos-filtro.3mf` (os 2 na mesa) ou `v1.9/trilho-cabos-berco-filtro.stl` | 2 | 87 × 93 × 10 | ~13 g cada; **4 paredes e 100% de infill** |
+| Clipe/batente | `v1.9/trilho-cabos-clipes-x10.3mf` (10 na mesa: o layout completo) ou `v1.9/trilho-cabos-clipe.stl` | 2 por par de trilhos, nas pontas de cada bandeja; entre 2 bandejas vizinhas, 1 na emenda (6 no layout) | 24 × 11 × 10 | ~1,5 g |
+| Bandeja de rede (modem), 3 peças | **Recomendado, separado:** `v1.9/trilho-cabos-bandeja-rede-longarinas-x2.3mf` (1 h 52 com jangada de 3 camadas; a 1ª, com brim, curvou na ponta) e depois `v1.9/trilho-cabos-bandeja-rede-base.3mf` (1 h 30). Ou tudo junto: `v1.9/trilho-cabos-bandeja-rede-3pecas.3mf` (3 h 12). Ou os STLs `v1.9/trilho-cabos-bandeja-rede-base.stl` + `v1.9/trilho-cabos-bandeja-rede-longarina.stl` (2×) | 1 conjunto + 4 pinos de filamento de ~6 mm | base 180 × 122 × 44; longarina 180 × 21 × 23 | ~92 g; **3 h 12 em 0,20 mm**; jangada de 3 camadas nas longarinas |
 
 **Parafusos:** de madeira, 3,5 × 16 mm de **cabeça chata**. São 16 para os trilhos (2 por segmento). Os berços não usam parafuso.
 
@@ -51,6 +44,12 @@ Arquivos do **kit de teste** (versão anterior do trilho, com 20 mm de largura e
 - `teste/trilho-cabos-trilho-teste.stl`
 - `teste/trilho-cabos-corredica-teste.stl`
 - `teste/trilho-cabos-kit-teste.3mf`
+
+**Teste do encaixe da bandeja de rede em 3 peças** (`teste/trilho-cabos-teste-encaixe-rede.3mf` ou `.stl`, ~8 g): um toco de 40 mm da parede da base (com o furo do pino) e um toco de 40 mm da longarina (rasgo, furo e corrediça). Imprima os dois como vêm no arquivo, sem girar. Para testar:
+
+1. Encaixe a parede no rasgo: deve entrar justa, sem forçar a ponto de abrir o rasgo.
+2. Passe um pedaço de filamento de 1,75 mm pelos furos alinhados e corte rente: deve entrar justo e segurar a base pendurada.
+3. Opcional: pendure a longarina no trilho de teste.
 
 O canal é o mesmo da versão atual, então as folgas aprovadas continuam valendo. A peça de corrediça serve de **gabarito de alinhamento** na emenda dos trilhos.
 
@@ -102,21 +101,41 @@ Layout medido embaixo da mesa:
 
 **Conjunto do layout:** 2 trilhos de 800 mm, 2 bandejas, 2 berços e 6 batentes. São **~300 g**, dos quais os trilhos são ~186 g. Para economizar, imprima só os pares onde houver bandeja.
 
-## Bandeja de rede (modem e nobreak)
+## Bandeja de rede (modem)
 
-Para o **modem Huawei** da Ligga (160 × 110 × 40 mm, com antenas articuladas nas quinas de trás, que somam 30 mm de cada lado) e o **nobreak de modem** Marsriva (115 × 85 × 40 mm, 300 g). Ela usa os mesmos trilhos (eixos a 100 mm), as mesmas corrediças e os mesmos clipes.
+Para o **modem Huawei** da Ligga (160 × 110 × 40 mm), com antenas articuladas nas quinas de trás, que somam 30 mm de cada lado. Ela usa os mesmos trilhos, corrediças e clipes, e o fundo fica a **64 mm** do tampo.
 
-- **Paredes por fora dos trilhos** (118 mm úteis): em cada ponta, uma ponte com escora a 45° leva a corrediça até o trilho.
-- **Dois andares:** o fundo fica a **112 mm** do tampo. À meia altura, apoios a 45° em cada parede seguram a **prateleira opcional**, que desliza pela ponta.
-  - **Trava da prateleira:** cada apoio tem um ressalto de 1 mm, com rampas, no meio do comprimento, e a prateleira tem um rebaixo embaixo de cada borda.
-    - **Para pôr:** ela sobe 1 mm ao passar pela rampa e encaixa com um clique.
-    - **Para tirar:** levante a borda da frente ~1 mm e puxe.
-  - **Sem prateleira:** o modem fica no fundo, com bastante ar em cima.
-  - **Com prateleira:** o modem fica em cima (~22 mm de ar até o tampo, para a ventilação de cima dele) e o nobreak no fundo (5 mm de ar até a prateleira). O cabo entre os dois fica curto.
-- **Antenas para fora:** as pontas da bandeja são abertas, só com uma borda de 6 mm no fundo. As bases das antenas passam para fora e as antenas giram **para baixo**, abaixo da mesa.
-- **Cabos e LEDs:** há um vão em cima (aberto até a prateleira) e outro embaixo (laterais a 45°) em cada parede. Os cabos saem por trás e os LEDs ficam visíveis na frente.
-- **Posição no layout:** a bandeja de rede fica no par 1, o par 2 fica livre e as bandejas de cabos ficam nos pares 3 e 4. São 5 clipes por trilho (10 no total).
-- **O nobreak na bandeja de cabos normal:** cabe na planta, mas fica no limite da altura. Com 40 mm de altura, ele ficaria a ~3 mm do tampo, passando entre os trilhos (84 mm de vão) por causa das quinas arredondadas. Testar quando a bandeja de cabos estiver impressa; se raspar, use a prateleira.
+- **"U" rígido:** paredes, escoras a 45° (com as pontes até as corrediças) e **corrediças contínuas** nos 180 mm. A versão com postes soltos falhou duas vezes na impressão (v1.6).
+- **Reforços para imprimir em pé (v1.8):**
+  - **Faixas sólidas no fundo:** duas colunas de losangos cheias (`NET_SOLID_X`), a ~76 e ~118 mm de altura na impressão. Nessas camadas o fundo e as duas paredes formam uma peça só.
+  - **Tirantes de quebrar** (`NET_TIES`): diagonais de ~1,9 × 1,6 mm atravessando a abertura de trás (2) e a janela da frente (2). Eles prendem a parte de cima da parede (escora + corrediça) à de baixo enquanto a peça cresce. **Corte os de trás** com alicate de corte rente depois de imprimir: eles passam na frente das portas LAN. Os da frente podem ficar.
+- **Impressão em pé,** apoiada na ponta da energia e da fibra (o arquivo já vem assim). Escoras e corrediças viram perfis no plano da camada. As janelas têm o lado de cima a 45°, e o fundo só tem losangos inteiros nas pontas.
+  - Altura de impressão de 180 mm: use **brim de 8 mm**.
+  - Nenhum overhang nem suporte na checagem.
+- **Frente:** janela para os LEDs. **Trás:** abertura longa para os plugues, que saem direto para trás, por baixo do trilho, e passam ~10–15 mm da borda do tampo (a mesa não encosta na parede).
+- **Como o modem entra:** as escoras avançam sobre as bordas do modem, então ele **não entra por cima**. Ele **desliza pela ponta da fibra**, por cima de uma **rampinha de 0,8 mm** que o segura nas duas pontas.
+- **Fibra:** sai por baixo do modem e não pode ser desconectada. O rasgo da fibra (~19 mm de largura), no lado de trás da ponta da fibra, é **aberto para a ponta**: com a fibra ligada, o modem desliza para dentro e a fibra entra junto no rasgo, descendo pelo fundo. A parede de trás vai inteira até a ponta (na v1.7 o canto ficava preso só por uma barrinha de 3 mm).
+- **Antenas:** pontas abertas; gire as antenas para baixo.
+- **Caminho checado no modelo:** o modem com as antenas e a fibra desliza da ponta até o lugar sem bater em nada. Sem levantar, a rampa o segura.
+- **Nobreak:** vai numa **bandeja de cabos** (par 2). Pendurado, ele raspa ~0,5 mm de cada lado nos trilhos (o topo fica entre os trilhos): testar antes de travar os clipes; se raspar, fazer uma bandeja de cabos ~8 mm mais funda.
+- **Layout:**
+  - **Par 1:** bandeja de rede (modem).
+  - **Par 2:** bandeja de cabos com o nobreak.
+  - **Pares 3 e 4:** bandejas de cabos.
+  - **Clipes:** 10, 5 por trilho.
+- **Próximo módulo (ideia):** andar extra encaixável embaixo de qualquer bandeja, por pinos em "T" de 1/4 de volta nos losangos do fundo.
+- **Versão em 3 peças (v1.9, atual; teste do encaixe aprovado):** base + 2 longarinas iguais (`net3_base`, `net3_rail`, `net3_plate`, `net3_assembly`).
+  - **Base:** fundo e paredes até ~44 mm, impressa com o fundo na mesa. A janela da frente e a abertura de trás viram recortes abertos por cima: sem pontes. Os 2 pilares de trás (15 mm) são engrossados por fora até o encaixe.
+  - **Longarina:** faixa de cima da parede, escora a 45° e corrediça, impressa de pé (~23 mm), com o rasgo do encaixe virado para a mesa. A da frente é a mesma peça girada 180°. Ela fica em pé sobre as duas paredes do rasgo (1,6 mm), então tem um **pé de 45° de 4 mm** no lado de fora para alargar o apoio, e o chanfro anti pé-de-elefante fica só na borda de fora do pé.
+  - **Encaixe:** a parede (2 mm) entra 6 mm no rasgo da longarina, com 0,2 mm de folga por lado, e trava com **1 pino de filamento de 1,75 mm** (~6 mm) em furo gota de 2,0 mm em cada ponta (4 por bandeja).
+  - **Bambu Studio** (Voolt3D PLA, 3 paredes, gyroid 15%): as 3 peças numa placa levam **3 h 12 em 0,20 mm** (com o pé de 45° nas longarinas), ~92 g. A v1.8 em pé leva 4 h 41 (9 h 50 em 0,12 mm), ~104 g.
+  - **Teste do encaixe:** `teste/trilho-cabos-teste-encaixe-rede.3mf` (~8 g). **Aprovado:** a parede entra com leve folga e o pino de filamento entra justo e segura.
+  - **Montagem:**
+    1. Encaixe as duas longarinas nas paredes da base, com a corrediça para cima e o pé para fora. Elas são iguais: a da frente é a mesma peça girada.
+    2. Passe um pedaço de filamento de 1,75 mm por cada furo das pontas (4 no total) e corte rente dos dois lados.
+    3. Se algum pino escapar com o tempo, deixe ~1 mm sobrando do lado de fora e faça uma cabecinha com a ponta de um ferro de solda (1–2 s), sem encostar na peça.
+    4. Monte nos trilhos como as outras bandejas e deslize o modem pela ponta da fibra.
+- **Alternativa:** a bandeja de 2 andares com prateleira opcional fica no script (`net2_tray`, `shelf`) e no git (pasta `v1.5`). Ela tem o mesmo problema de entrada do modem (pela ponta, com borda de 6 mm).
 
 ## Como funciona
 
@@ -193,7 +212,7 @@ Os arquivos já estão na orientação de impressão:
   - **Correção:** clipes com folga de 0,2 / 0,3 / 0,4 mm e cabeça mais curta (de 10,6 para 10,2 mm).
 - **v2.2 (2026-12-08):** 2ª impressão de teste.
   - A folga de 0,2 mm gira até o fim e segura; 0,3 e 0,4 ficam frouxos.
-  - **Padrão: 0,2 mm** (`v1/trilho-cabos-clipe.stl`).
+  - **Padrão: 0,2 mm** (`v1.9/trilho-cabos-clipe.stl`).
 - **v3 (2026-12-08):** layout da mesa (800 mm de trilho, 160 mm entre trilhos, fundo a 45 mm), bandeja e berços do filtro. Foco em gastar pouco material:
   - **Trilho:** de 20 para 16 mm, sem pinos, de ~32 para ~23 g por 200 mm.
   - **Bandeja:** de ~97 para ~61 g.
@@ -254,3 +273,32 @@ Os arquivos já estão na orientação de impressão:
   - 3MF com 10 clipes para o layout completo. As outras peças foram copiadas da v1.4.
   - **Trava da prateleira (adicionada no mesmo dia, antes de imprimir):** ressalto de 1 mm em cada apoio e rebaixo embaixo da prateleira, com 0,3 mm de folga. Os arquivos da v1.5 foram substituídos.
     - **Checado no modelo:** encaixada, não interfere. Empurrada 2 mm sem levantar, bate no ressalto. Levantada 1 mm, desliza livre.
+- **v1.6 (2026-12-10):** **bandeja de rede de 1 andar** só para o modem, já que o nobreak cabe na bandeja de cabos.
+  - Parede de trás aberta (~150 mm) com postes nas pontas, rasgo da fibra no canto de trás à direita, com moldura, e o modem virado para a frente.
+  - ~62 g. Avisos de ponte de 8,6 mm (escoras), dentro das regras do projeto.
+  - A grade de barras foi descartada.
+  - Na montagem da mesa, o nobreak pendurado na bandeja de cabos mostra ~0,5 mm de interferência com os trilhos de cada lado: testar.
+- **v1.7 (2026-12-11):** a bandeja do modem da v1.6 **falhou duas vezes**: os postes de 15 × 2 mm, com a escora e a corrediça no topo, soltaram e viraram "espaguete".
+  - **Refeita como um "U" rígido:** paredes, escoras e corrediças contínuas, **impressa em pé** e sem suporte (~107 g).
+  - **Bordas das pontas** viraram rampinhas de 0,8 mm, porque o modem só entra deslizando pela ponta. As escoras impedem a entrada por cima, o que valia também para as versões anteriores.
+  - **Rasgo da fibra** aberto para a ponta.
+  - Caminho de entrada checado no modelo.
+  - **Correção antes de imprimir:** o primeiro arquivo da v1.7 tinha uma lasca de parede de 0,7 mm onde o lado inclinado do rasgo da fibra cruzava a parede de trás. O rasgo agora corta a parede em esquadro. Checagem do STL: OK, com 1 aviso (ponte de ~10 mm na borda do rasgo, aceitável).
+- **v1.8 (2026-12-11):** bandeja do modem reforçada para imprimir em pé. Na v1.7, entre ~40 e ~140 mm de altura cada camada se dividia em pedaços finos (as duas colunas de escora + corrediça, as faixas de baixo das paredes e as nervuras da grade), e a impressão desandava no alto.
+  - **Canto da fibra fechado:** o rasgo abre só para a ponta; a parede de trás vai inteira até o fim.
+  - **2 faixas sólidas** no fundo e **4 tirantes de quebrar** nas aberturas das paredes (ver "Bandeja de rede").
+  - ~118 g (+11 g). Checagem do STL: OK, **sem avisos**. Entrada do modem com a fibra checada no modelo.
+  - As outras peças não mudaram (copiadas da v1.7). As pastas v1 a v1.7 foram apagadas.
+- **Teste do encaixe (2026-12-11), em `teste/`:** para a bandeja de rede em **3 peças** (base impressa com o fundo na mesa + 2 longarinas iguais), que evita a impressão em pé de 180 mm da v1.8. Encaixe: parede de 2 mm em rasgo de 6 mm com 0,2 mm de folga por lado, travado por pino de filamento em furo de 2,0 mm. Checagem do STL: OK; avisos só de 2 corpos (são as 2 peças do teste) e da ponte de 8,6 mm dentro da escora oca.
+  - **Antes de imprimir, o teste foi refeito** (o Gabriel viu no Bambu Studio que a longarina ficava em pé só sobre as paredinhas do rasgo, com a primeira camada de ~0,6 mm por causa do chanfro): pé de 45° de 4 mm no lado de fora e chanfro só na borda de fora. ~22 min em 0,20 mm.
+  - Correção: as estimativas de tempo que eu tinha passado antes (~17 h para a v1.8) estavam erradas. A linha de comando do Bambu Studio não aplicava a herança dos perfis. Com os perfis completos, a v1.8 dá 4 h 41 em 0,20 mm e 9 h 50 em 0,12 mm, igual ao Bambu Studio do Gabriel.
+- **v1.9 (2026-12-11):** bandeja do modem em **3 peças**, depois do teste do encaixe aprovado (leve folga na parede, pino justo).
+  - Base impressa com o fundo na mesa, mais 2 longarinas iguais impressas de pé (~23 mm), com pé de 45° de 4 mm.
+  - Sem pontes, sem peça alta e sem coluna solta. Os tirantes de quebrar e as faixas sólidas da v1.8 não são mais necessários.
+  - Bambu Studio (Voolt3D PLA, 0,20 mm, 3 paredes, gyroid 15%): **3 h 12, ~92 g**, sem avisos. A v1.8 leva 4 h 41 e ~104 g.
+  - Checagem dos STLs: base OK sem avisos; longarina OK com 1 aviso (a ponte de 8,6 mm dentro da escora oca).
+  - O modem com a fibra desliza sem encostar em nada; as peças da bandeja não se sobrepõem; na mesa, sobra só o nobreak nos trilhos (~0,5 mm, a testar).
+  - O layout da mesa (`desk_layout`) passou a usar a bandeja em 3 peças. As outras peças não mudaram (copiadas da v1.8).
+  - Placas separadas (recomendado): longarinas ×2 (1 h 45) e base (1 h 30). Se uma longarina soltar, ela não estraga a base, e o brim fica só onde precisa. A pasta `v1.8` foi apagada.
+  - **1ª impressão das longarinas (2026-12-11): a ponta curvou.** Na reimpressão, use **jangada (raft) de 3 camadas com 3 mm de expansão**, sem brim: +7 min e +4 g (1 h 52, ~59 g as duas). Se a parede da base não entrar no rasgo depois, raspe a rebarba da jangada na entrada do rasgo com um estilete.
+  - **Jangada aprovada:** a longarina impressa com jangada de 3 camadas saiu reta. Projetos prontos do Bambu Studio (Voolt3D, 0,20 mm, Textured PEI): `projetos/trilho-cabos-longarina-1x-jangada.3mf` (imprima 2×, ~56 min cada) e `projetos/trilho-cabos-base-rede.3mf` (brim de 5 mm).
